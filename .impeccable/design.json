@@ -1,0 +1,768 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T00:00:00Z",
+  "title": "Design System: Thank Me Later Board",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Product Blue",
+        "tonalRamp": [
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#3b82f6",
+          "#93c5fd",
+          "#dbeafe"
+        ],
+        "darkValue": "#5b8cff"
+      },
+      "accent-ink": {
+        "role": "primary",
+        "displayName": "Deep Link Blue",
+        "tonalRamp": [
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#3b82f6",
+          "#93c5fd",
+          "#dbeafe"
+        ],
+        "darkValue": "#8fb0ff"
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Blue Wash",
+        "tonalRamp": [
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#3b82f6",
+          "#93c5fd",
+          "#dbeafe"
+        ],
+        "darkValue": "#131b2e"
+      },
+      "accent-line": {
+        "role": "primary",
+        "displayName": "Blue Hairline",
+        "tonalRamp": [
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#3b82f6",
+          "#93c5fd",
+          "#dbeafe"
+        ],
+        "darkValue": "#24345c"
+      },
+      "up": {
+        "role": "secondary",
+        "displayName": "Rising Green",
+        "tonalRamp": [
+          "#052e16",
+          "#14532d",
+          "#166534",
+          "#15803d",
+          "#22c55e",
+          "#4ade80",
+          "#bbf7d0",
+          "#f0fdf4"
+        ],
+        "darkValue": "#4ade80"
+      },
+      "up-soft": {
+        "role": "secondary",
+        "displayName": "Green Wash",
+        "tonalRamp": [
+          "#052e16",
+          "#14532d",
+          "#166534",
+          "#15803d",
+          "#22c55e",
+          "#4ade80",
+          "#bbf7d0",
+          "#f0fdf4"
+        ],
+        "darkValue": "#0f2a1a"
+      },
+      "down": {
+        "role": "secondary",
+        "displayName": "Falling Red",
+        "tonalRamp": [
+          "#450a0a",
+          "#7f1d1d",
+          "#991b1b",
+          "#b91c1c",
+          "#ef4444",
+          "#f87171",
+          "#fecaca",
+          "#fef2f2"
+        ],
+        "darkValue": "#f87171"
+      },
+      "bg": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ],
+        "darkValue": "#0b0d12"
+      },
+      "bg-sunken": {
+        "role": "neutral",
+        "displayName": "Sunken Slate",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ],
+        "darkValue": "#0f1218"
+      },
+      "hover": {
+        "role": "neutral",
+        "displayName": "Hover Mist",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ],
+        "darkValue": "#12161e"
+      },
+      "lead": {
+        "role": "neutral",
+        "displayName": "Lead Tint",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ],
+        "darkValue": "#0f1420"
+      },
+      "skeleton": {
+        "role": "neutral",
+        "displayName": "Skeleton Gray",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ],
+        "darkValue": "#161a22"
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ],
+        "darkValue": "#1e232d"
+      },
+      "border-strong": {
+        "role": "neutral",
+        "displayName": "Firm Hairline",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ],
+        "darkValue": "#2c3340"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Slate Ink",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ],
+        "darkValue": "#e9edf4"
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Slate Ink 2",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ],
+        "darkValue": "#c4cbd7"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Slate",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ],
+        "darkValue": "#8b95a7"
+      },
+      "icon": {
+        "role": "neutral",
+        "displayName": "Icon Slate",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ],
+        "darkValue": "#667085"
+      },
+      "dark-accent": {
+        "role": "primary",
+        "displayName": "Product Blue (dark)",
+        "tonalRamp": [
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#3b82f6",
+          "#93c5fd",
+          "#dbeafe"
+        ]
+      },
+      "dark-accent-ink": {
+        "role": "primary",
+        "displayName": "Deep Link Blue (dark)",
+        "tonalRamp": [
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#3b82f6",
+          "#93c5fd",
+          "#dbeafe"
+        ]
+      },
+      "dark-accent-soft": {
+        "role": "primary",
+        "displayName": "Blue Wash (dark)",
+        "tonalRamp": [
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#3b82f6",
+          "#93c5fd",
+          "#dbeafe"
+        ]
+      },
+      "dark-accent-line": {
+        "role": "primary",
+        "displayName": "Blue Hairline (dark)",
+        "tonalRamp": [
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#3b82f6",
+          "#93c5fd",
+          "#dbeafe"
+        ]
+      },
+      "dark-up": {
+        "role": "secondary",
+        "displayName": "Rising Green (dark)",
+        "tonalRamp": [
+          "#052e16",
+          "#14532d",
+          "#166534",
+          "#15803d",
+          "#22c55e",
+          "#4ade80",
+          "#bbf7d0",
+          "#f0fdf4"
+        ]
+      },
+      "dark-up-soft": {
+        "role": "secondary",
+        "displayName": "Green Wash (dark)",
+        "tonalRamp": [
+          "#052e16",
+          "#14532d",
+          "#166534",
+          "#15803d",
+          "#22c55e",
+          "#4ade80",
+          "#bbf7d0",
+          "#f0fdf4"
+        ]
+      },
+      "dark-down": {
+        "role": "secondary",
+        "displayName": "Falling Red (dark)",
+        "tonalRamp": [
+          "#450a0a",
+          "#7f1d1d",
+          "#991b1b",
+          "#b91c1c",
+          "#ef4444",
+          "#f87171",
+          "#fecaca",
+          "#fef2f2"
+        ]
+      },
+      "dark-bg": {
+        "role": "neutral",
+        "displayName": "Paper White (dark)",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ]
+      },
+      "dark-bg-sunken": {
+        "role": "neutral",
+        "displayName": "Sunken Slate (dark)",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ]
+      },
+      "dark-hover": {
+        "role": "neutral",
+        "displayName": "Hover Mist (dark)",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ]
+      },
+      "dark-lead": {
+        "role": "neutral",
+        "displayName": "Lead Tint (dark)",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ]
+      },
+      "dark-skeleton": {
+        "role": "neutral",
+        "displayName": "Skeleton Gray (dark)",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ]
+      },
+      "dark-border": {
+        "role": "neutral",
+        "displayName": "Hairline (dark)",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ]
+      },
+      "dark-border-strong": {
+        "role": "neutral",
+        "displayName": "Firm Hairline (dark)",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ]
+      },
+      "dark-ink": {
+        "role": "neutral",
+        "displayName": "Slate Ink (dark)",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ]
+      },
+      "dark-ink-2": {
+        "role": "neutral",
+        "displayName": "Slate Ink 2 (dark)",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ]
+      },
+      "dark-muted": {
+        "role": "neutral",
+        "displayName": "Muted Slate (dark)",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ]
+      },
+      "dark-icon": {
+        "role": "neutral",
+        "displayName": "Icon Slate (dark)",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page H1 only; Mona Sans expanded to wdth 112."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "Nav brand name beside the bar-chart mark; wdth 108."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "One-liners in featured rows (ranks 1-3)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "One-liners in standard rows."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Base text, subtitle, sidebar prose."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, selects, search, byline, counts."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Row metadata, status, facts, footer."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Views counts in the views box."
+      }
+    },
+    "fonts": [
+      {
+        "family": "Mona Sans",
+        "source": "https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap",
+        "axes": {
+          "wdth": "75-125",
+          "wght": "200-900"
+        }
+      }
+    ],
+    "shadows": [
+      {
+        "name": "avatar-ring",
+        "value": "inset 0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent)",
+        "purpose": "Keeps light avatar photos edged; not elevation."
+      },
+      {
+        "name": "focus-halo",
+        "value": "0 0 0 3px var(--accent-soft)",
+        "purpose": "Search field focus only."
+      },
+      {
+        "name": "nav-backdrop",
+        "value": "backdrop-filter: saturate(1.4) blur(10px) over bg at 94%",
+        "purpose": "Sticky nav translucency."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "The single easing for every animation."
+      },
+      {
+        "name": "state",
+        "value": "150ms",
+        "purpose": "Hover/focus color and border transitions."
+      },
+      {
+        "name": "rank-flip",
+        "value": "700ms ease-out, translateY FLIP",
+        "purpose": "Signature: rows that change rank on refresh slide to their new places."
+      },
+      {
+        "name": "count-tick",
+        "value": "1.8s ease-out, up-soft fill + up border fading to bg",
+        "purpose": "Once on a refreshed views count."
+      },
+      {
+        "name": "target-flash",
+        "value": "2.4s ease-out, accent-soft fading to transparent",
+        "purpose": "Row reached from a shared #u-handle link."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "durations .01ms",
+        "purpose": "All animation collapses under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "420px"
+      },
+      {
+        "name": "sm",
+        "value": "520px"
+      },
+      {
+        "name": "md",
+        "value": "640px"
+      },
+      {
+        "name": "shell",
+        "value": "720px"
+      },
+      {
+        "name": "two-column",
+        "value": "980px"
+      }
+    ],
+    "themes": {
+      "mechanism": "Dark roles apply under prefers-color-scheme: dark unless :root[data-theme=light]; :root[data-theme=dark] forces dark; choice persists in localStorage 'tml-theme'."
+    }
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Outlined neutral button; the system has no filled primary.",
+      "html": "<button class=\"ds-btn\"><svg class=\"ds-icon\" viewBox=\"0 0 16 16\"><circle cx=\"8\" cy=\"8\" r=\"6\"/><path d=\"M8 5v3.5M8 11h.01\"/></svg>Try again</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--border,#e6e8ec);background:var(--bg,#fff);color:var(--ink,#0f172a);font:500 13.5px/1 'Mona Sans',system-ui,sans-serif;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}.ds-btn .ds-icon{width:16px;height:16px;fill:none;stroke:var(--muted,#64748b);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.ds-btn:hover{background:var(--hover,#f5f7fa);border-color:var(--border-strong,#d3d8df)}.ds-btn:hover .ds-icon{stroke:var(--ink,#0f172a)}.ds-btn:active{background:var(--border,#e6e8ec)}.ds-btn:focus-visible{outline:2px solid var(--accent,#2563eb);outline-offset:2px}"
+    },
+    {
+      "name": "Tabs",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "Rank-by tabs on the controls hairline; active tab gets a 2px ink underline.",
+      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab\" aria-pressed=\"true\">Top post</button><button class=\"ds-tab\" aria-pressed=\"false\">All posts</button><button class=\"ds-tab\" aria-pressed=\"false\">Rising</button></div>",
+      "css": ".ds-tabs{display:flex;gap:22px;border-bottom:1px solid var(--border,#e6e8ec)}.ds-tab{appearance:none;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;height:40px;padding:0 0 11px;display:inline-flex;align-items:flex-end;font:500 14px 'Mona Sans',system-ui,sans-serif;color:var(--muted,#64748b);cursor:pointer;transition:color .15s,border-color .15s}.ds-tab:hover{color:var(--ink,#0f172a)}.ds-tab[aria-pressed=\"true\"]{color:var(--ink,#0f172a);border-bottom-color:var(--ink,#0f172a)}.ds-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outline-offset:-2px}"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "34px search with leading icon, '/' hint, blue border and wash halo on focus.",
+      "html": "<label class=\"ds-search\"><svg class=\"ds-icon\" viewBox=\"0 0 16 16\"><circle cx=\"7\" cy=\"7\" r=\"4.5\"/><path d=\"m10.5 10.5 3 3\"/></svg><input type=\"search\" placeholder=\"Search the board\"><span class=\"ds-kbd\">/</span></label>",
+      "css": ".ds-search{position:relative;display:block;width:260px}.ds-search .ds-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:15px;height:15px;fill:none;stroke:var(--icon,#748196);stroke-width:1.5;stroke-linecap:round}.ds-search input{width:100%;height:34px;padding:0 34px 0 32px;border-radius:8px;border:1px solid var(--border,#e6e8ec);background:var(--bg,#fff);color:var(--ink,#0f172a);font:13.5px 'Mona Sans',system-ui,sans-serif;outline:none;transition:border-color .15s,box-shadow .15s}.ds-search input::placeholder{color:var(--muted,#64748b)}.ds-search input:hover{border-color:var(--border-strong,#d3d8df)}.ds-search input:focus{border-color:var(--accent,#2563eb);box-shadow:0 0 0 3px var(--accent-soft,#eef4ff)}.ds-kbd{position:absolute;right:8px;top:50%;transform:translateY(-50%);min-width:18px;height:18px;padding:0 5px;display:grid;place-items:center;border:1px solid var(--border,#e6e8ec);border-radius:5px;font-size:11px;color:var(--muted,#64748b);background:var(--bg-sunken,#f8fafc)}.ds-search input:focus~.ds-kbd{display:none}"
+    },
+    {
+      "name": "Views Box",
+      "kind": "custom",
+      "refersTo": "views-box",
+      "description": "Bordered vote-box count on every row; lead and rising variants.",
+      "html": "<div style=\"display:flex;gap:12px\"><div class=\"ds-views\"><svg class=\"ds-icon\" viewBox=\"0 0 16 16\"><path d=\"M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z\"/><circle cx=\"8\" cy=\"8\" r=\"2\"/></svg><strong>1.2M</strong></div><div class=\"ds-views ds-views-lead\"><svg class=\"ds-icon\" viewBox=\"0 0 16 16\"><path d=\"M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z\"/><circle cx=\"8\" cy=\"8\" r=\"2\"/></svg><strong>4.8M</strong></div><div class=\"ds-views ds-views-rising\"><svg class=\"ds-icon\" viewBox=\"0 0 16 16\"><path d=\"M1.5 11.5 6 7l3 3 5.5-5.5M10.5 4.5h4v4\"/></svg><strong>+86K</strong></div></div>",
+      "css": ".ds-views{width:76px;min-height:58px;padding:8px 6px;border:1px solid var(--border,#e6e8ec);border-radius:10px;background:var(--bg,#fff);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:'Mona Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums;transition:border-color .15s}.ds-views:hover{border-color:var(--border-strong,#d3d8df)}.ds-views .ds-icon{width:15px;height:15px;fill:none;stroke:var(--icon,#748196);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.ds-views strong{font-size:14px;font-weight:600;line-height:1.1;letter-spacing:-.01em;color:var(--ink,#0f172a)}.ds-views-lead{border-color:var(--accent-line,#c7d8fe)}.ds-views-lead strong{color:var(--accent-ink,#1d4ed8)}.ds-views-lead .ds-icon{stroke:var(--accent-ink,#1d4ed8)}.ds-views-rising{border-color:color-mix(in srgb,var(--up,#15803d) 35%,var(--border,#e6e8ec))}.ds-views-rising strong{color:var(--up,#15803d)}.ds-views-rising .ds-icon{stroke:var(--up,#15803d)}"
+    },
+    {
+      "name": "Leaderboard Row",
+      "kind": "card",
+      "refersTo": "row",
+      "description": "Rank, round avatar, byline, one-liner, meta, views box; hover tint, #1 lead tint.",
+      "html": "<ol class=\"ds-board\"><li class=\"ds-row ds-row-lead\"><div class=\"ds-rank\">1</div><span class=\"ds-avatar\">J</span><div class=\"ds-body\"><div class=\"ds-byline\"><b>Jane Doe</b> @jane · 2d</div><a class=\"ds-line\" href=\"#\"><b>college students</b> thank me later</a><div class=\"ds-meta\"><span class=\"ds-domain\">jellykit.site</span><span>12K likes</span></div></div><div class=\"ds-views\"><strong>4.8M</strong></div></li><li class=\"ds-row\"><div class=\"ds-rank\">2</div><span class=\"ds-avatar\">S</span><div class=\"ds-body\"><div class=\"ds-byline\"><b>Sam Lee</b> @sam · 5h</div><a class=\"ds-line\" href=\"#\"><b>designers</b> thank me later</a><div class=\"ds-meta\"><span class=\"ds-domain\">example.com</span><span>3.1K likes</span></div></div><div class=\"ds-views\"><strong>2.2M</strong></div></li></ol>",
+      "css": ".ds-board{list-style:none;margin:0;padding:0;font-family:'Mona Sans',system-ui,sans-serif;max-width:640px}.ds-row{position:relative;display:grid;grid-template-columns:30px 44px minmax(0,1fr) auto;gap:14px;align-items:start;padding:16px 12px;border-radius:12px;transition:background-color .15s}.ds-row+.ds-row{border-top:1px solid var(--border,#e6e8ec)}.ds-row:hover{background:var(--hover,#f5f7fa)}.ds-row-lead{background:var(--lead,#f7f9ff)}.ds-rank{padding-top:10px;text-align:center;font-size:15px;font-weight:600;color:var(--ink-2,#334155);font-variant-numeric:tabular-nums}.ds-row-lead .ds-rank{color:var(--accent-ink,#1d4ed8)}.ds-avatar{width:44px;height:44px;border-radius:50%;background:var(--skeleton,#eef1f5);display:grid;place-items:center;font-weight:600;color:var(--muted,#64748b);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink,#0f172a) 8%,transparent)}.ds-body{display:flex;flex-direction:column;gap:4px;min-width:0}.ds-byline{font-size:13.5px;color:var(--muted,#64748b)}.ds-byline b{color:var(--ink,#0f172a);font-weight:600}.ds-line{font-size:16px;line-height:1.4;color:var(--ink-2,#334155);text-decoration:none}.ds-line b{color:var(--ink,#0f172a);font-weight:600}.ds-line:focus-visible{outline:2px solid var(--accent,#2563eb);outline-offset:2px;border-radius:6px}.ds-meta{display:flex;gap:4px 14px;font-size:13px;color:var(--muted,#64748b);font-variant-numeric:tabular-nums}.ds-domain{color:var(--accent-ink,#1d4ed8);font-weight:500}.ds-row .ds-views{width:76px;min-height:58px;border:1px solid var(--border,#e6e8ec);border-radius:10px;background:var(--bg,#fff);display:grid;place-items:center;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}.ds-row-lead .ds-views{border-color:var(--accent-line,#c7d8fe);color:var(--accent-ink,#1d4ed8)}"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Sticky 56px translucent bar: wordmark left; live status and theme toggle right.",
+      "html": "<header class=\"ds-nav\"><span class=\"ds-wordmark\"><svg viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"6\" fill=\"#0f172a\"/><rect x=\"6\" y=\"13\" width=\"3\" height=\"5\" rx=\".75\" fill=\"#fff\"/><rect x=\"10.5\" y=\"6\" width=\"3\" height=\"12\" rx=\".75\" fill=\"#fff\"/><rect x=\"15\" y=\"10\" width=\"3\" height=\"8\" rx=\".75\" fill=\"#fff\"/></svg>Thank Me Later Board</span><span class=\"ds-status\"><span class=\"ds-dot\"></span>Updated 12m ago</span></header>",
+      "css": ".ds-nav{height:56px;display:flex;align-items:center;gap:12px;padding:0 24px;background:color-mix(in srgb,var(--bg,#fff) 94%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--border,#e6e8ec);font-family:'Mona Sans',system-ui,sans-serif}.ds-wordmark{display:inline-flex;align-items:center;gap:10px;font-weight:650;font-size:15px;font-stretch:108%;letter-spacing:-.01em;color:var(--ink,#0f172a)}.ds-wordmark svg{width:24px;height:24px}.ds-status{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted,#64748b);font-variant-numeric:tabular-nums}.ds-dot{width:7px;height:7px;border-radius:50%;background:var(--up,#15803d)}"
+    },
+    {
+      "name": "Example Card",
+      "kind": "card",
+      "refersTo": "example-card",
+      "description": "Sunken sidebar card showing the post format.",
+      "html": "<div class=\"ds-example\">college students thank me later<span>jellykit.site</span></div>",
+      "css": ".ds-example{padding:12px 14px;border:1px solid var(--border,#e6e8ec);border-radius:10px;background:var(--bg-sunken,#f8fafc);font:14px/1.45 'Mona Sans',system-ui,sans-serif;color:var(--ink,#0f172a);max-width:280px}.ds-example span{display:block;margin-top:4px;font-size:13.5px;color:var(--accent-ink,#1d4ed8)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Straight Scoreboard",
+    "overview": "A leaderboard built like a well-made product page and played completely straight. The ranked list of real posts is the page; everything else (nav, title, controls, sidebar) is quiet chrome that frames it. The quality bar is Linear/Vercel product UI and Product Hunt's leaderboard: neutral white and slate, one blue accent, hairline borders, tabular numbers, and nothing decorative competing with the one-liners.\n\nDensity is that of a working product list: 15px body, compact 34px controls, rows that separate by hairline and hover tint rather than by cards. Depth comes from tone, never from shadow. The one expressive moment is motion: when the board refreshes, rows that changed rank slide to their new places and their view counts tint green once.\n\nConfirmed rejections from the direction: no gamer podium, no neon glow, no cream editorial look, no novelty themes.",
+    "keyCharacteristics": [
+      "White and near-black slate, light and dark themes with identical roles.",
+      "One blue accent for links, verification, focus, and the #1 row; green and red only for movement.",
+      "Mona Sans throughout, widened (wdth 112) on the H1 and (wdth 108) on the wordmark; tabular numerals on every number.",
+      "1px hairlines, 8/10/12px radii, round avatars, flat surfaces.",
+      "A bordered views box on every row, like a vote box.",
+      "Authored SVG icons in one 1.5px stroke on a 16px grid."
+    ],
+    "rules": [
+      {
+        "name": "The One Voice Rule",
+        "body": "Blue appears only where it carries meaning: links, verification, focus, and the #1 row. It never fills a button or a surface larger than a hairline or a wash.",
+        "section": "colors"
+      },
+      {
+        "name": "The Movement-Only Rule",
+        "body": "Green and red mean rank or view movement and live/offline status. Never use them for decoration, categories, or emphasis.",
+        "section": "colors"
+      },
+      {
+        "name": "The Role-Pair Rule",
+        "body": "Every color is a role with a light and a dark value. New surfaces reference the role, never a raw hex, so both themes stay correct.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Every number (views, ranks, deltas, counts, facts, status times) uses tabular numerals so columns don't jitter on refresh.",
+        "section": "typography"
+      },
+      {
+        "name": "The Width-Not-Weight Rule",
+        "body": "Display emphasis comes from Mona Sans's width axis and tight tracking, not from heavier weights. Nothing exceeds 650.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Lift Rule",
+        "body": "Surfaces never cast shadows, at rest or on hover. State is shown by fill and border shifts.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the ranked list as the first thing under the title; chrome stays quiet.",
+      "Do reference color roles (ink, muted, border, accent) so both themes stay correct.",
+      "Do use tabular numerals on every number.",
+      "Do separate with 1px hairlines and tonal fills (Hover Mist, Lead Tint) instead of cards or shadows.",
+      "Do draw new icons as 16px stroke SVG at 1.5px, round caps and joins, colored with currentColor.",
+      "Do get display emphasis from Mona Sans width (112% on the H1) and tight tracking, at 650 maximum.",
+      "Do honor prefers-reduced-motion for every animation."
+    ],
+    "donts": [
+      "Don't use blue for anything but links, verification, focus, and the #1 row.",
+      "Don't use green or red except for movement and live/offline status.",
+      "Don't add box-shadows to surfaces, rows, or buttons.",
+      "Don't introduce a filled primary button; actions stay outlined or ghost.",
+      "Don't use a gamer podium, neon glow, cream editorial styling, or novelty themes.",
+      "Don't use emoji or font glyphs as icons."
+    ]
+  }
+}

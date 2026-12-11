@@ -1,0 +1,130 @@
+{
+  "title": "Choose the visual world",
+  "question": "The roll assigned the Departures Board. Keep it, take an alternate, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "Departures Board",
+      "kicker": "THE ROLL",
+      "lineage": "station and airport split-flap departure boards",
+      "thesis": "The trend as a live departures board: every post is a departure, and the board flips when the numbers move.",
+      "palette": ["#0d0e0c", "#1e1f1c", "#f2eee5", "#ffc61a", "#e5482f"],
+      "materials": ["hinged split flaps with a centre seam", "powder-coated aluminium housing", "status lamps"],
+      "viewport": "The board fills the screen: flap rows of rank, audience, handle, views and status, with a station clock and next-update countdown built into the housing.",
+      "risk": "Turns into novelty if every cell flaps, and long one-liners must fit a fixed flap width on phones.",
+      "raised": [
+        { "from": "challenger-risograph", "raise": "Total palette commitment: housing black, flap white, station yellow, and one status red. Nothing else enters." },
+        { "from": "challenger-nixie", "raise": "Fixed digit columns: every view count sits in the same flap cells, so magnitudes line up like a counter." },
+        { "from": "challenger-sleeping-city", "raise": "The board keeps station time: a live clock and the next-update countdown are part of the housing, not chrome." },
+        { "from": "challenger-neon", "raise": "One lit signal: only what changed since the last update lights up; everything else stays unlit." },
+        { "from": "challenger-matchbook", "raise": "Every departure opens: tapping a row flips it open to the full post, link and stats, and it closes complete." }
+      ]
+    },
+    {
+      "id": "model-pick",
+      "label": "The Receipts",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "thermal register receipts, and 'show me the receipts' as proof",
+      "thesis": "The board prints the receipts: an itemised, totalled proof of who pulled the most views, ending in THANK YOU, COME AGAIN.",
+      "palette": ["#2b2a2f", "#f7f7f3", "#26262b", "#8b8a90", "#d6262b"],
+      "materials": ["thermal paper roll with a torn edge", "dot-matrix print", "barcode", "rubber stamp"],
+      "viewport": "One long receipt on a dark counter: store header and timestamp, line items of audience and views, total impressions, a barcode and the THANK YOU footer.",
+      "risk": "Receipt UIs are a familiar trope, and this is where most runs would land; long one-liners crowd the narrow column."
+    },
+    {
+      "id": "challenger-gameboy",
+      "label": "High Score Screen",
+      "verdict": "competitive",
+      "lineage": "handheld four-shade LCD games and their HIGH SCORES tables",
+      "thesis": "The trend as a handheld HIGH SCORES screen: four greens, tile type, and a blinking cursor on the leader.",
+      "palette": ["#9bbc0f", "#8bac0f", "#306230", "#0f380f"],
+      "materials": ["8×8 pixel tiles", "dither instead of gradients", "LCD glass"],
+      "viewport": "An integer-scaled screen holds a bordered HIGH SCORES table; the selected row inverts and the #1 entry blinks.",
+      "case": "Fuses cleanly, since a high-score table is a leaderboard and the crowd knows it; loses on clarity because one-liners and avatars shrink to pixel text.",
+      "risk": "Pixel type makes long one-liners and real avatars hard to read, and it can read as retro novelty.",
+      "hero": "https://impeccable.style/worlds/cards/digital-design-canon-gameboy-four-shade-field-hero.webp"
+    },
+    {
+      "id": "challenger-risograph",
+      "label": "Riso Zine",
+      "verdict": "declined",
+      "lineage": "risograph-printed zines",
+      "thesis": "The leaderboard as a two-ink riso print with misregistered fluoro layers.",
+      "palette": ["#f1ede4", "#ff48b0", "#3255a4", "#ffd23f"],
+      "materials": ["toothy paper", "spot inks that multiply"],
+      "viewport": "Ranked rows printed in two spot inks on paper.",
+      "case": "The X crowd doesn't identify with riso print, and it says nothing about live ranks.",
+      "kept": "Total palette commitment.",
+      "risk": "A designer-zine look for a mass audience.",
+      "hero": "https://impeccable.style/worlds/cards/risograph-web-system-hero.webp"
+    },
+    {
+      "id": "challenger-nixie",
+      "label": "Nixie Counter",
+      "verdict": "declined",
+      "lineage": "laboratory nixie-tube counters",
+      "thesis": "View counts as glowing digits inside glass tubes.",
+      "palette": ["#121212", "#ff7a1a", "#5a5a5a"],
+      "materials": ["glass envelopes", "steel chassis"],
+      "viewport": "Tube banks of view counts, one per creator.",
+      "case": "Numbers glow, but one-liners can't be set in tubes, and a lab instrument isn't the crowd's world.",
+      "kept": "Fixed digit columns.",
+      "risk": "Text-heavy content has nowhere to live.",
+      "hero": "https://impeccable.style/worlds/cards/signals-instruments-nixie-laboratory-counter-hero.webp"
+    },
+    {
+      "id": "challenger-sleeping-city",
+      "label": "Sleeping City",
+      "verdict": "declined",
+      "lineage": "surreal folded night maps",
+      "thesis": "Creators as districts of a city folding into blankets.",
+      "palette": ["#121a3a", "#e8c25a", "#f3efe6"],
+      "materials": ["quilt seams", "embroidered lights"],
+      "viewport": "A night map with each creator as a district.",
+      "case": "No link to a ranked contest or to the X crowd.",
+      "kept": "The board keeps local time.",
+      "risk": "Ranking is lost in the metaphor.",
+      "hero": "https://impeccable.style/worlds/cards/dream-surreal-impossible-worlds-sleeping-city-fold-hero.webp"
+    },
+    {
+      "id": "challenger-neon",
+      "label": "Bent Neon",
+      "verdict": "declined",
+      "lineage": "hand-bent neon signs",
+      "thesis": "Each one-liner bent into a glowing glass script.",
+      "palette": ["#0b0b10", "#3d6bff", "#ff4b3e"],
+      "materials": ["glass tube", "gas glow"],
+      "viewport": "A dark wall of glowing one-liners.",
+      "case": "Glow sits in the dark-neon leaderboard rut and carries no ranking grammar.",
+      "kept": "One lit signal for what changed.",
+      "risk": "Glow over clarity.",
+      "hero": "https://impeccable.style/worlds/cards/magnetism-electricity-plasma-hand-bent-neon-circuit-hero.webp"
+    },
+    {
+      "id": "challenger-matchbook",
+      "label": "Matchbook Drawer",
+      "verdict": "declined",
+      "lineage": "hotel and club matchbooks",
+      "thesis": "Each creator as a matchbook cover that flips open.",
+      "palette": ["#5a1a1f", "#1f3a2b", "#111111", "#d4af37"],
+      "materials": ["foil script", "striker strip"],
+      "viewport": "A fan of covers, one per creator.",
+      "case": "Charming objects, but a drawer of covers hides the order that a leaderboard is.",
+      "kept": "Every row opens complete.",
+      "risk": "The ranking disappears.",
+      "hero": "https://impeccable.style/worlds/cards/vernacular-ephemera-matchbook-drawer-hero.webp"
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "buildPath": { "value": "code" },
+  "canon": true,
+  "canonCard": {
+    "label": "The category standard",
+    "thesis": "A clean ranked table with avatars and a top-three podium, executed impeccably.",
+    "palette": ["#ffffff", "#0f172a", "#2563eb"],
+    "materials": ["clean grid", "avatars", "podium cards"],
+    "viewport": "A title, a top-three podium, then a sortable table of creators and views.",
+    "risk": "Looks like every other leaderboard by design."
+  },
+  "steer": true
+}

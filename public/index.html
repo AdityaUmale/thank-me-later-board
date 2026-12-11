@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thank Me Later Board</title>
+<meta name="description" content="Who's winning X's favorite one-liner. Every “<audience> thank me later” post, ranked by views and updated every 30 minutes.">
+<link rel="canonical" href="https://adityaumale.github.io/thank-me-later-board/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adityaumale.github.io/thank-me-later-board/">
+<meta property="og:title" content="Thank Me Later Board">
+<meta property="og:description" content="Who's winning X's favorite one-liner. Every “thank me later” post, ranked by views.">
+<meta property="og:image" content="https://adityaumale.github.io/thank-me-later-board/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://adityaumale.github.io/thank-me-later-board/og-image.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Crect x='8' y='17' width='4' height='7' rx='1' fill='%23fff'/%3E%3Crect x='14' y='8' width='4' height='16' rx='1' fill='%23fff'/%3E%3Crect x='20' y='13' width='4' height='11' rx='1' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #ffffff;
+  --bg-sunken: #f8fafc;
+  --hover: #f5f7fa;
+  --border: #e6e8ec;
+  --border-strong: #d3d8df;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #64748b;
+  --icon: #748196;
+  --accent: #2563eb;
+  --accent-ink: #1d4ed8;
+  --accent-soft: #eef4ff;
+  --accent-line: #c7d8fe;
+  --lead: #f7f9ff;
+  --up: #15803d;
+  --up-soft: #dcfce7;
+  --down: #b91c1c;
+  --skeleton: #eef1f5;
+  --radius: 10px;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --font: "Mona Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0d12; --bg-sunken: #0f1218; --hover: #12161e; --border: #1e232d; --border-strong: #2c3340;
+    --ink: #e9edf4; --ink-2: #c4cbd7; --muted: #8b95a7; --icon: #667085;
+    --accent: #5b8cff; --accent-ink: #8fb0ff; --accent-soft: #131b2e; --accent-line: #24345c;
+    --lead: #0f1420; --up: #4ade80; --up-soft: #0f2a1a; --down: #f87171; --skeleton: #161a22;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b0d12; --bg-sunken: #0f1218; --hover: #12161e; --border: #1e232d; --border-strong: #2c3340;
+  --ink: #e9edf4; --ink-2: #c4cbd7; --muted: #8b95a7; --icon: #667085;
+  --accent: #5b8cff; --accent-ink: #8fb0ff; --accent-soft: #131b2e; --accent-line: #24345c;
+  --lead: #0f1420; --up: #4ade80; --up-soft: #0f2a1a; --down: #f87171; --skeleton: #161a22;
+  color-scheme: dark;
+}
+
+/* ---------- base and browser surfaces */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--border-strong) transparent; scroll-padding-top: 80px; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 15px/1.5 var(--font);
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  caret-color: var(--accent); accent-color: var(--accent);
+}
+::selection { background: var(--accent-line); color: var(--ink); }
+.views, .meta, .rank, .counts, .facts, .mini, .status { font-variant-numeric: tabular-nums; }
+a { color: inherit; text-decoration: none; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.icon { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.shell { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+@media (min-width: 720px) { .shell { padding: 0 24px; } }
+
+/* ---------- nav */
+.nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 94%, transparent); border-bottom: 1px solid var(--border); }
+@supports (backdrop-filter: blur(1px)) { .nav { backdrop-filter: saturate(1.4) blur(10px); } }
+.nav-inner { height: 56px; display: flex; align-items: center; gap: 12px; }
+.wordmark { display: inline-flex; align-items: center; gap: 10px; font-weight: 650; font-size: 15px; font-stretch: 108%; letter-spacing: -.01em; white-space: nowrap; }
+.counts .fresh { display: none; }
+.wordmark { min-width: 0; }
+.wordmark span { overflow: hidden; text-overflow: ellipsis; }
+.wordmark svg { width: 24px; height: 24px; flex: none; }
+@media (max-width: 420px) {
+  .wordmark { font-size: 14px; font-stretch: 100%; gap: 8px; }
+  .nav-end { gap: 6px; }
+  .nav-end .status { display: none; }
+  .counts .fresh { display: inline-flex; }
+}
+.nav-end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.status { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); padding: 0 6px; white-space: nowrap; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--up); flex: none; }
+.status.stale .status-dot { background: var(--icon); }
+.status.error .status-dot { background: var(--down); }
+@media (max-width: 520px) { .status .long { display: none; } }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; padding: 0 12px;
+  border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--ink);
+  font-size: 13.5px; font-weight: 500; cursor: pointer; white-space: nowrap;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+.btn:hover { background: var(--hover); border-color: var(--border-strong); }
+.btn:active { background: var(--border); }
+.btn.icon-only { width: 34px; padding: 0; }
+.btn .icon { color: var(--muted); }
+.btn:hover .icon { color: var(--ink); }
+
+/* ---------- page grid */
+.page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; padding: 36px 0 24px; }
+@media (min-width: 980px) { .page { grid-template-columns: minmax(0, 1fr) 280px; gap: 56px; padding-top: 44px; } }
+
+.title h1 { margin: 0; font-size: clamp(26px, 3.6vw, 34px); line-height: 1.15; font-weight: 650; font-stretch: 112%; letter-spacing: -.03em; text-wrap: balance; }
+.title p { margin: 10px 0 0; max-width: 62ch; color: var(--muted); font-size: 15.5px; text-wrap: pretty; }
+.counts { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 14px; font-size: 13.5px; color: var(--muted); }
+.counts b { color: var(--ink); font-weight: 600; }
+.counts span { display: inline-flex; gap: 5px; }
+
+/* ---------- controls */
+.controls { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; margin-top: 28px; border-bottom: 1px solid var(--border); }
+.tabs { display: flex; gap: 22px; margin-bottom: -1px; }
+.tab {
+  appearance: none; background: none; border: 0; padding: 0 0 11px; height: 40px; display: inline-flex; align-items: flex-end; gap: 6px;
+  font-size: 14px; font-weight: 500; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent;
+  transition: color .15s, border-color .15s; white-space: nowrap;
+}
+.tab:hover { color: var(--ink); }
+.tab[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.tab .icon { width: 15px; height: 15px; margin-bottom: 2px; }
+.tab:focus-visible { outline-offset: -2px; }
+.filters { display: flex; gap: 8px; padding-bottom: 10px; flex: 1 1 320px; justify-content: flex-end; min-width: 0; }
+.select { position: relative; flex: none; }
+.select select {
+  appearance: none; height: 34px; padding: 0 30px 0 11px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--bg); font-size: 13.5px; font-weight: 500; cursor: pointer;
+}
+.select select:hover { border-color: var(--border-strong); }
+.select .icon { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; color: var(--muted); pointer-events: none; }
+.search { position: relative; flex: 1 1 180px; max-width: 260px; min-width: 0; }
+.search .icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: var(--icon); pointer-events: none; }
+.search input {
+  width: 100%; height: 34px; padding: 0 34px 0 32px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--bg); font-size: 13.5px; outline: none; transition: border-color .15s, box-shadow .15s;
+}
+.search input::placeholder { color: var(--muted); }
+.search input:hover { border-color: var(--border-strong); }
+.search input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.search input::-webkit-search-cancel-button { display: none; }
+.kbd {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%); min-width: 18px; height: 18px; padding: 0 5px;
+  display: grid; place-items: center; border: 1px solid var(--border); border-radius: 5px; font-size: 11px; color: var(--muted);
+  background: var(--bg-sunken); pointer-events: none;
+}
+.search input:focus ~ .kbd, .search input:not(:placeholder-shown) ~ .kbd { display: none; }
+@media (max-width: 640px) {
+  .controls { border-bottom: 0; }
+  .tabs { width: 100%; border-bottom: 1px solid var(--border); gap: 20px; }
+  .filters { flex-basis: 100%; justify-content: stretch; padding-bottom: 0; }
+  .search { max-width: none; }
+  .search input, .select select { height: 40px; font-size: 16px; }
+  .kbd { display: none; }
+}
+
+/* ---------- board */
+.board { list-style: none; margin: 8px 0 0; padding: 0; }
+.row {
+  position: relative; display: grid; grid-template-columns: 30px 44px minmax(0, 1fr) auto; gap: 14px; align-items: start;
+  padding: 16px 12px; margin: 0 -12px; border-radius: 12px;
+  transition: background-color .15s;
+}
+.row + .row::before { content: ""; position: absolute; left: 12px; right: 12px; top: 0; border-top: 1px solid var(--border); }
+.row:hover, .row:focus-within { background: var(--hover); }
+.row:hover::before, .row:hover + .row::before, .row:focus-within::before, .row:focus-within + .row::before { border-color: transparent; }
+.row.lead { background: var(--lead); }
+.row.lead:hover { background: var(--hover); }
+.row.target { animation: target 2.4s var(--ease-out); }
+@keyframes target { 0%, 30% { background: var(--accent-soft); } 100% { background: transparent; } }
+
+.rank { padding-top: 10px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 15px; font-weight: 600; color: var(--ink-2); line-height: 1; }
+.delta { display: inline-flex; align-items: center; font-size: 11px; font-weight: 600; gap: 1px; }
+.delta .icon { width: 11px; height: 11px; }
+.delta.up { color: var(--up); } .delta.down { color: var(--down); }
+.delta.new { color: var(--accent-ink); font-size: 10px; letter-spacing: .02em; }
+
+.avatar {
+  position: relative; z-index: 1; display: block; width: 44px; height: 44px; border-radius: 50%; overflow: hidden;
+  background: var(--skeleton); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avatar .initial { width: 100%; height: 100%; display: grid; place-items: center; font-weight: 600; color: var(--muted); }
+
+.body { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.byline { display: flex; align-items: center; gap: 5px; min-width: 0; font-size: 13.5px; color: var(--muted); }
+.byline .name { position: relative; z-index: 1; color: var(--ink); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.byline .name:hover { text-decoration: underline; }
+.byline .handle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 0 1 auto; }
+.byline .when, .byline .more-posts { white-space: nowrap; flex: none; }
+.verified { width: 15px; height: 15px; flex: none; color: var(--accent); }
+.line { font-size: 16px; line-height: 1.4; color: var(--ink-2); overflow-wrap: anywhere; text-wrap: pretty; }
+.line b { color: var(--ink); font-weight: 600; }
+.line::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+.line:focus-visible { outline: none; }
+.line:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 4px; font-size: 13px; color: var(--muted); }
+.meta > span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.meta .icon { width: 14px; height: 14px; color: var(--icon); }
+.domain {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 5px; max-width: 100%; flex: 0 1 auto; min-width: 0;
+  color: var(--accent-ink); font-weight: 500; white-space: nowrap; overflow: hidden;
+}
+.domain .text { overflow: hidden; text-overflow: ellipsis; }
+.domain .icon { color: currentColor; }
+.domain:hover { text-decoration: underline; }
+.gain { color: var(--up); font-weight: 600; }
+.gain .icon { color: var(--up); }
+.meta .quiet-gain .icon { color: var(--up); }
+.more-posts { color: var(--muted); }
+
+.side-actions { position: relative; display: flex; align-items: flex-start; }
+.views {
+  width: 76px; min-height: 58px; padding: 8px 6px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-align: center;
+  transition: border-color .15s, background-color .15s;
+}
+.row:hover .views { border-color: var(--border-strong); }
+.views .icon { width: 15px; height: 15px; color: var(--icon); }
+.views strong { font-size: 14px; font-weight: 600; line-height: 1.1; letter-spacing: -.01em; }
+.views.rising { border-color: color-mix(in srgb, var(--up) 35%, var(--border)); }
+.views.rising strong, .views.rising .icon { color: var(--up); }
+.views.tick { animation: tick 1.8s var(--ease-out); }
+@keyframes tick { 0% { background: var(--up-soft); border-color: var(--up); } 100% { background: var(--bg); } }
+
+/* featured: ranks 1 to 3 */
+.row.featured { grid-template-columns: 30px 56px minmax(0, 1fr) auto; padding-top: 20px; padding-bottom: 20px; }
+.row.featured .avatar { width: 56px; height: 56px; }
+.row.featured .rank { font-size: 18px; font-weight: 600; color: var(--ink); padding-top: 16px; }
+.row.lead .rank { color: var(--accent-ink); }
+.row.featured .line { font-size: 19px; line-height: 1.35; letter-spacing: -.01em; }
+.row.featured .views { width: 86px; min-height: 66px; }
+.row.featured .views strong { font-size: 16.5px; }
+.row.lead .views { border-color: var(--accent-line); }
+.row.lead .views strong, .row.lead .views .icon { color: var(--accent-ink); }
+
+@media (max-width: 640px) {
+  .row, .row.featured { grid-template-columns: 22px 40px minmax(0, 1fr) auto; gap: 10px; padding: 14px 10px; margin: 0 -10px; }
+  .row.featured .avatar, .avatar { width: 40px; height: 40px; }
+  .row.featured .avatar { width: 44px; height: 44px; }
+  .row.featured { grid-template-columns: 22px 44px minmax(0, 1fr) auto; }
+  .rank, .row.featured .rank { padding-top: 12px; font-size: 14px; }
+  .row.featured .rank { font-size: 16px; }
+  .line { font-size: 15.5px; }
+  .row.featured .line { font-size: 17px; }
+  .views, .row.featured .views { width: 62px; min-height: 52px; }
+  .views strong, .row.featured .views strong { font-size: 13.5px; }
+  .byline .when, .row .m-hide { display: none; }
+  .meta { flex-wrap: nowrap; min-width: 0; }
+  .meta > span { flex: none; }
+  .row + .row::before { left: 10px; right: 10px; }
+}
+
+/* skeleton, empty, error */
+.skeleton .bar { display: block; height: 12px; border-radius: 6px; background: var(--skeleton); }
+.skeleton .avatar { box-shadow: none; }
+.skeleton .views { border-color: var(--skeleton); }
+.empty { padding: 56px 16px; text-align: center; color: var(--muted); }
+.empty h3 { margin: 0 0 6px; font-size: 16px; font-weight: 600; color: var(--ink); }
+.empty p { margin: 0 auto; max-width: 42ch; }
+.empty .btn { margin-top: 16px; }
+.banner {
+  display: flex; align-items: center; gap: 12px; margin-top: 20px; padding: 10px 12px 10px 14px; border-radius: var(--radius);
+  border: 1px solid color-mix(in srgb, var(--down) 30%, var(--border)); background: color-mix(in srgb, var(--down) 6%, var(--bg));
+  font-size: 13.5px; color: var(--ink-2);
+}
+.banner .icon { color: var(--down); }
+.banner .btn { margin-left: auto; height: 30px; }
+.more { width: 100%; margin-top: 16px; height: 40px; }
+
+/* ---------- sidebar */
+.side { display: flex; flex-direction: column; gap: 32px; font-size: 14px; }
+@media (min-width: 980px) { .side { position: sticky; top: 84px; align-self: start; } }
+@media (max-width: 979px) { .side { border-top: 1px solid var(--border); padding-top: 32px; } }
+.side h2 { margin: 0 0 12px; font-size: 13px; font-weight: 600; color: var(--ink); }
+.side p { margin: 0; color: var(--muted); line-height: 1.55; }
+.side p + p { margin-top: 10px; }
+.example {
+  margin-top: 12px; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-sunken);
+  font-size: 14px; line-height: 1.45; color: var(--ink);
+}
+.example span { display: block; color: var(--accent-ink); margin-top: 4px; font-size: 13.5px; }
+.mini { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.mini li { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 7px 8px; margin: 0 -8px; border-radius: 8px; }
+.mini .who { min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+.mini .aud { font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mini li:hover { background: var(--hover); }
+.mini img, .mini .initial { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 600; background: var(--skeleton); color: var(--muted); object-fit: cover; }
+.mini a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; font-size: 13.5px; }
+.mini a::after { content: ""; position: absolute; inset: 0; }
+.mini .gain { font-size: 13px; display: inline-flex; align-items: center; gap: 4px; }
+.mini .gain .icon { width: 13px; height: 13px; }
+.side .note { margin-top: 10px; font-size: 12.5px; }
+.facts { margin: 12px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 13px; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; text-align: right; color: var(--ink); font-weight: 500; }
+
+footer { padding: 28px 0 40px; margin-top: 24px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-eye" viewBox="0 0 16 16"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z"/><circle cx="8" cy="8" r="2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 16 16"><path d="M8 13.5S2 10.2 2 6.2A3 3 0 0 1 8 4.8a3 3 0 0 1 6 1.4c0 4-6 7.3-6 7.3Z"/></symbol>
+  <symbol id="i-repost" viewBox="0 0 16 16"><path d="M3 7V5.5A1.5 1.5 0 0 1 4.5 4H12M10 2l2 2-2 2M13 9v1.5a1.5 1.5 0 0 1-1.5 1.5H4m2 2-2-2 2-2"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 16 16"><path d="M4.5 2.5h7v11L8 11l-3.5 2.5v-11Z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 16 16"><path d="M6.5 9.5l3-3M7 4.5l1-1a2.8 2.8 0 0 1 4 4l-1 1M9 11.5l-1 1a2.8 2.8 0 0 1-4-4l1-1"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 16 16"><path d="M1.5 11.5 6 7l3 3 5.5-5.5M10.5 4.5h4v4"/></symbol>
+  <symbol id="i-up" viewBox="0 0 16 16"><path d="M8 13V3.5M4 7.5l4-4 4 4"/></symbol>
+  <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 3v9.5M4 8.5l4 4 4-4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 16 16"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 16 16"><path d="M5 2.5h6v3.5a3 3 0 0 1-6 0V2.5ZM5 4H2.5v1A2.5 2.5 0 0 0 5 7.5M11 4h2.5v1A2.5 2.5 0 0 1 11 7.5M8 9v3m-2.5 1.5h5"/></symbol>
+  <symbol id="i-stack" viewBox="0 0 16 16"><path d="m8 2 6 3-6 3-6-3 6-3ZM2 8l6 3 6-3M2 11l6 3 6-3"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.2M8 13.3v1.2M1.5 8h1.2M13.3 8h1.2M3.4 3.4l.9.9M11.7 11.7l.9.9M3.4 12.6l.9-.9M11.7 4.3l.9-.9"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 16 16"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7Z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 5v3.5M8 11h.01"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="shell nav-inner">
+    <a class="wordmark" href="./" aria-label="Thank Me Later Board, home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="var(--ink)"/><rect x="6" y="13" width="3" height="5" rx=".75" fill="var(--bg)"/><rect x="10.5" y="6" width="3" height="12" rx=".75" fill="var(--bg)"/><rect x="15" y="10" width="3" height="8" rx=".75" fill="var(--bg)"/></svg>
+      <span>Thank Me Later Board</span>
+    </a>
+    <div class="nav-end">
+      <span class="status stale" id="status" role="status"><span class="status-dot" aria-hidden="true"></span><span id="status-text">Loading</span></span>
+      <button class="btn icon-only" id="theme" type="button" aria-label="Switch to dark theme"><svg class="icon"><use href="#i-moon"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <div class="page">
+    <main>
+      <div class="title">
+        <h1>Top “thank&nbsp;me&nbsp;later” posts on&nbsp;X</h1>
+        <p>An audience, the words “thank me later”, and a link. Every post in the format, ranked by views and updated every 30&nbsp;minutes.</p>
+        <div class="counts" id="counts" aria-live="polite"></div>
+      </div>
+
+      <div id="banner-slot"></div>
+
+      <div class="controls">
+        <div class="tabs" role="group" aria-label="Rank by" id="tabs">
+          <button class="tab" type="button" data-v="best" aria-pressed="true"><svg class="icon"><use href="#i-trophy"/></svg>Top post</button>
+          <button class="tab" type="button" data-v="total" aria-pressed="false"><svg class="icon"><use href="#i-stack"/></svg>All posts</button>
+          <button class="tab" type="button" data-v="hot" aria-pressed="false"><svg class="icon"><use href="#i-trend"/></svg>Rising</button>
+        </div>
+        <div class="filters">
+          <label class="select">
+            <span class="sr-only">Posted within</span>
+            <select id="window">
+              <option value="all">All time</option>
+              <option value="7d">Past 7 days</option>
+              <option value="1d">Past 24 hours</option>
+            </select>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </label>
+          <label class="search">
+            <span class="sr-only">Search the board</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <input id="q" type="search" placeholder="Search the board" autocomplete="off" spellcheck="false">
+            <span class="kbd" aria-hidden="true">/</span>
+          </label>
+        </div>
+      </div>
+
+      <ol class="board" id="board" aria-label="Leaderboard" aria-busy="true"></ol>
+      <button class="btn more" id="more" type="button" hidden></button>
+    </main>
+
+    <aside class="side" aria-label="About the board">
+      <section>
+        <h2>About the trend</h2>
+        <p>People name an audience, say “thank me later”, and drop a link to something that audience should know about.</p>
+        <div class="example">college students thank me later<span>jellykit.site</span></div>
+      </section>
+      <section id="rising-section" hidden>
+        <h2>Rising now</h2>
+        <ol class="mini" id="rising"></ol>
+        <p class="note" id="rising-note"></p>
+      </section>
+      <section>
+        <h2>How it's ranked</h2>
+        <p id="method">Original posts only, no replies or reposts. A post counts when it says “thank me later”, includes a link, and is a short one-liner. Each person is ranked by their best post.</p>
+        <dl class="facts" id="facts"></dl>
+      </section>
+    </aside>
+  </div>
+
+  <footer>
+    <span>Thank Me Later Board</span>
+    <span>Built from public posts on X. View counts are X's own numbers.</span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const PAGE = 50;
+  const state = { data: null, sort: "best", window: "all", q: "", shown: PAGE, error: false, targetDone: false };
+  const $ = (id) => document.getElementById(id);
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  // ---------- formatting
+  const compact = (n) => {
+    const f = (v, s) => (v >= 100 ? Math.round(v) : v.toFixed(1).replace(/\.0$/, "")) + s;
+    if (n >= 1e9) return f(n / 1e9, "B");
+    if (n >= 1e6) return f(n / 1e6, "M");
+    if (n >= 1e4) return f(n / 1e3, "K");
+    return n.toLocaleString("en-US");
+  };
+  const full = (n) => n.toLocaleString("en-US");
+  const since = (iso) => {
+    const s = Math.max(0, (Date.now() - Date.parse(iso)) / 1000);
+    if (s < 60) return "just now";
+    if (s < 3600) return Math.floor(s / 60) + "m ago";
+    if (s < 86400) return Math.floor(s / 3600) + "h ago";
+    return Math.floor(s / 86400) + "d ago";
+  };
+  const postedAgo = (iso) => since(iso).replace(" ago", "");
+  const minutesUntil = (iso) => Math.max(0, Math.round((Date.parse(iso) - Date.now()) / 60000));
+  const domain = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
+  const safeHref = (u) => (/^https?:\/\//i.test(u || "") ? u : "#");
+  const keyOf = (handle) => "u-" + handle.toLowerCase();
+
+  // ---------- DOM helpers (post text only ever goes through text nodes)
+  function h(tag, attrs, ...kids) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k === "class") el.className = v;
+      else el.setAttribute(k, v === true ? "" : v);
+    }
+    for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid.nodeType ? kid : String(kid));
+    return el;
+  }
+  const SVG = "http://www.w3.org/2000/svg";
+  function icon(name, cls = "icon") {
+    const svg = document.createElementNS(SVG, "svg");
+    svg.setAttribute("class", cls);
+    svg.setAttribute("aria-hidden", "true");
+    const use = document.createElementNS(SVG, "use");
+    use.setAttribute("href", "#i-" + name);
+    svg.append(use);
+    return svg;
+  }
+  function verifiedBadge() {
+    const svg = document.createElementNS(SVG, "svg");
+    svg.setAttribute("class", "verified");
+    svg.setAttribute("viewBox", "0 0 16 16");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", "Verified");
+    svg.innerHTML = '<path fill="currentColor" d="M8 .8l1.6 1.3 2-.3.8 1.9 1.9.8-.3 2L15.2 8l-1.3 1.6.3 2-1.9.8-.8 1.9-2-.3L8 15.2l-1.6-1.3-2 .3-.8-1.9-1.9-.8.3-2L.8 8l1.3-1.6-.3-2 1.9-.8.8-1.9 2 .3z"/><path d="m5.3 8.2 1.8 1.8 3.6-3.7" fill="none" stroke="var(--bg)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>';
+    return svg;
+  }
+  function avatar(author, px) {
+    const initial = (author.name || author.handle || "?").trim().charAt(0).toUpperCase();
+    const fallback = () => h("span", { class: "initial", "aria-hidden": "true" }, initial);
+    if (!author.avatar) return fallback();
+    const src = author.avatar.replace("_normal.", px > 48 ? "_200x200." : "_bigger.");
+    const img = h("img", { src, alt: "", loading: "lazy", decoding: "async", referrerpolicy: "no-referrer", width: px, height: px });
+    img.addEventListener("error", () => img.replaceWith(fallback()), { once: true });
+    return img;
+  }
+  const profileUrl = (handle) => "https://x.com/" + encodeURIComponent(handle);
+
+  // The one-liner, with the audience (the part that changes) set in bold.
+  function oneLiner(post) {
+    const text = post.oneLiner || "thank me later";
+    const a = post.audience;
+    const i = a ? text.toLowerCase().indexOf(a.toLowerCase()) : -1;
+    if (i < 0) return [text];
+    return [text.slice(0, i), h("b", {}, text.slice(i, i + a.length)), text.slice(i + a.length)];
+  }
+
+  // ---------- ranking
+  function gainSpan() {
+    const d = state.data;
+    const mins = (Date.parse(d.updatedAt) - Date.parse(d.trackingSince || d.updatedAt)) / 60000;
+    if (mins >= 20 * 60) return { short: "24h", long: "in the last 24 hours" };
+    const t = mins < 60 ? Math.max(1, Math.round(mins)) + "m" : Math.round(mins / 60) + "h";
+    return { short: t, long: "in the last " + (mins < 60 ? Math.max(1, Math.round(mins)) + " minutes" : Math.round(mins / 60) + " hours") };
+  }
+
+  function creators() {
+    const d = state.data;
+    const now = Date.parse(d.updatedAt);
+    const dayAgo = now - 864e5;
+    const cutoff = state.window === "1d" ? dayAgo : state.window === "7d" ? now - 7 * 864e5 : -Infinity;
+    const groups = new Map();
+    for (const p of d.posts) {
+      if (Date.parse(p.createdAt) < cutoff) continue;
+      const k = keyOf(p.author.handle);
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(p);
+    }
+    return [...groups].map(([key, posts]) => {
+      posts.sort((a, b) => b.views - a.views);
+      const old = posts.filter((p) => Date.parse(p.createdAt) < dayAgo);
+      return {
+        key, posts, best: posts[0], author: posts[0].author,
+        total: posts.reduce((s, p) => s + p.views, 0),
+        gained: posts.reduce((s, p) => s + (p.gained24h || 0), 0),
+        prevBest: old.reduce((m, p) => Math.max(m, p.views - (p.gained24h || 0)), 0),
+        prevTotal: old.reduce((s, p) => s + p.views - (p.gained24h || 0), 0),
+      };
+    });
+  }
+
+  function ranked() {
+    const d = state.data;
+    if (!d) return [];
+    const metric = { best: (c) => c.best.views, total: (c) => c.total, hot: (c) => c.gained }[state.sort];
+    const prev = { best: (c) => c.prevBest, total: (c) => c.prevTotal }[state.sort];
+    const rows = creators()
+      .filter((c) => state.sort !== "hot" || c.gained > 0)
+      .sort((a, b) => metric(b) - metric(a) || b.total - a.total);
+    rows.forEach((c, i) => { c.rank = i + 1; c.value = metric(c); });
+    const trackedHours = (Date.parse(d.updatedAt) - Date.parse(d.trackingSince || d.updatedAt)) / 36e5;
+    if (prev && trackedHours >= 20) {
+      rows.filter((c) => prev(c) > 0).sort((a, b) => prev(b) - prev(a)).forEach((c, i) => { c.prevRank = i + 1; });
+      rows.forEach((c) => { c.delta = c.prevRank ? c.prevRank - c.rank : "new"; });
+    }
+    return rows;
+  }
+
+  function matches(c, q) {
+    if (!q) return true;
+    const hay = [c.author.name, c.author.handle, ...c.posts.flatMap((p) => [p.oneLiner, p.audience, ...(p.links || []).map(domain)])].join(" ").toLowerCase();
+    return q.split(/\s+/).every((w) => hay.includes(w.replace(/^@/, "")));
+  }
+
+  // ---------- rows
+  function deltaEl(c) {
+    if (c.delta === undefined || c.delta === 0) return null;
+    if (c.delta === "new") return h("span", { class: "delta new" }, "NEW");
+    const up = c.delta > 0;
+    return h("span", { class: "delta " + (up ? "up" : "down"), "aria-label": (up ? "Up " : "Down ") + Math.abs(c.delta) + " since yesterday" },
+      icon(up ? "up" : "down"), Math.abs(c.delta));
+  }
+
+  function viewsBox(c) {
+    const span = gainSpan();
+    if (state.sort === "hot") {
+      return h("div", { class: "views rising", title: `${full(c.value)} views ${span.long}` },
+        icon("trend"), h("strong", {}, "+" + compact(c.value)), h("span", { class: "sr-only" }, ` views ${span.long}`));
+    }
+    const label = state.sort === "total" ? `${full(c.value)} views across ${c.posts.length} post${c.posts.length > 1 ? "s" : ""}` : `${full(c.value)} views`;
+    return h("div", { class: "views", title: label }, icon("eye"), h("strong", {}, compact(c.value)), h("span", { class: "sr-only" }, " views"));
+  }
+
+  function row(c) {
+    const p = c.best;
+    const featured = c.rank <= 3 && !state.q;
+    const span = gainSpan();
+    const link = p.links && p.links[0];
+    const gainVal = state.sort === "total" ? c.gained : p.gained24h || 0;
+    const cls = "row" + (featured ? " featured" : "") + (featured && c.rank === 1 ? " lead" : "");
+    const px = featured ? 56 : 44;
+
+    return h("li", { class: cls, id: c.key, "data-key": c.key },
+      h("div", { class: "rank" }, h("span", { class: "sr-only" }, "Rank "), c.rank, deltaEl(c)),
+      h("a", { class: "avatar", href: profileUrl(c.author.handle), target: "_blank", rel: "noopener noreferrer", tabindex: "-1", "aria-hidden": "true" }, avatar(c.author, px)),
+      h("div", { class: "body" },
+        h("div", { class: "byline" },
+          h("a", { class: "name", href: profileUrl(c.author.handle), target: "_blank", rel: "noopener noreferrer" }, c.author.name || c.author.handle),
+          c.author.verified ? verifiedBadge() : null,
+          h("span", { class: "handle" }, "@" + c.author.handle),
+          h("span", { class: "when", title: new Date(p.createdAt).toLocaleString() }, "· " + postedAgo(p.createdAt)),
+          c.posts.length > 1 && state.sort !== "total" ? h("span", { class: "more-posts m-hide" }, `· +${c.posts.length - 1} more`) : null),
+        h("a", { class: "line", href: safeHref(p.url), target: "_blank", rel: "noopener noreferrer", "aria-label": `${p.oneLiner}. Open the post on X` }, oneLiner(p)),
+        h("div", { class: "meta" },
+          link ? h("a", { class: "domain", href: safeHref(link), target: "_blank", rel: "noopener noreferrer nofollow", title: link }, icon("link"), h("span", { class: "text" }, domain(link))) : null,
+          h("span", { class: "m-hide", title: full(p.likes) + " likes" }, icon("heart"), compact(p.likes)),
+          h("span", { class: "m-hide", title: full(p.reposts) + " reposts" }, icon("repost"), compact(p.reposts)),
+          p.bookmarks ? h("span", { class: "m-hide", title: full(p.bookmarks) + " bookmarks" }, icon("bookmark"), compact(p.bookmarks)) : null,
+          state.sort !== "hot" && gainVal > 0 ? h("span", { class: "quiet-gain", title: `+${full(gainVal)} views ${span.long}` }, icon("trend"), "+" + compact(gainVal), h("span", { class: "sr-only" }, ` views ${span.long}`)) : null)),
+      h("div", { class: "side-actions" }, viewsBox(c)));
+  }
+
+  function skeleton(n) {
+    return Array.from({ length: n }, (_, i) => h("li", { class: "row skeleton", "aria-hidden": "true" },
+      h("div", { class: "rank" }, h("span", { class: "bar", style: "width:12px" })),
+      h("span", { class: "avatar" }),
+      h("div", { class: "body" },
+        h("span", { class: "bar", style: "width:30%;margin-top:4px" }),
+        h("span", { class: "bar", style: `width:${70 - (i % 3) * 12}%;height:14px;margin-top:6px` }),
+        h("span", { class: "bar", style: "width:40%;margin-top:8px" })),
+      h("div", { class: "side-actions" }, h("div", { class: "views" }))));
+  }
+
+  function emptyState(title, text, action) {
+    return h("li", { class: "empty" }, h("h3", {}, title), h("p", {}, text), action || null);
+  }
+
+  // ---------- render
+  function positions() {
+    const m = new Map();
+    document.querySelectorAll("#board .row[data-key]").forEach((el) => m.set(el.dataset.key, el.getBoundingClientRect().top));
+    return m;
+  }
+
+  function renderBoard({ animate = false, changed = null } = {}) {
+    const board = $("board");
+    const before = animate && !reduceMotion.matches ? positions() : null;
+    const all = ranked();
+    const q = state.q.trim().toLowerCase();
+    const list = all.filter((c) => matches(c, q));
+    board.setAttribute("aria-busy", "false");
+
+    if (!all.length) {
+      board.replaceChildren(state.sort === "hot"
+        ? emptyState("No growth recorded yet", "Rising fills in as the board refreshes. Check back after the next update.")
+        : emptyState(state.data.posts.length ? "Nothing in this window yet" : "Collecting posts", state.data.posts.length ? "No posts in this time window made the board yet." : "The first update is running. This page fills in by itself."));
+      $("more").hidden = true;
+      return;
+    }
+    if (!list.length) {
+      const clear = h("button", { class: "btn", type: "button" }, "Clear search");
+      clear.addEventListener("click", () => { $("q").value = ""; state.q = ""; renderBoard(); $("q").focus(); });
+      board.replaceChildren(emptyState("No matches", `Nobody on the board matches “${state.q.trim()}”.`, clear));
+      $("more").hidden = true;
+      return;
+    }
+
+    // A shared link to a row deeper than the first page still lands on it.
+    if (!state.targetDone && location.hash.startsWith("#u-")) {
+      const i = list.findIndex((c) => "#" + c.key === location.hash.toLowerCase());
+      if (i >= state.shown) state.shown = Math.ceil((i + 1) / PAGE) * PAGE;
+    }
+
+    const rows = list.slice(0, state.shown).map(row);
+    board.replaceChildren(...rows);
+    const more = $("more");
+    const left = list.length - state.shown;
+    more.hidden = left <= 0;
+    more.textContent = `Show ${Math.min(PAGE, left)} more`;
+
+    if (changed) {
+      rows.forEach((el) => { if (changed.has(el.dataset.key)) el.querySelector(".views").classList.add("tick"); });
+    }
+    if (before) {
+      // The one moving moment: rows that changed rank slide to their new places.
+      rows.forEach((el) => {
+        const was = before.get(el.dataset.key);
+        if (was === undefined) return;
+        const dy = was - el.getBoundingClientRect().top;
+        if (Math.abs(dy) < 1) return;
+        el.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 700, easing: "cubic-bezier(.16, 1, .3, 1)" });
+      });
+    }
+  }
+
+  function renderCounts() {
+    const s = state.data.stats;
+    $("counts").replaceChildren(
+      h("span", {}, h("b", {}, compact(s.totalViews)), "views"),
+      h("span", {}, h("b", {}, full(s.posts)), "posts"),
+      h("span", {}, h("b", {}, full(s.creators)), "creators"),
+      h("span", { class: "fresh", id: "fresh" }, "Updated " + since(state.data.updatedAt)));
+    $("counts").title = `${full(s.totalViews)} views across ${full(s.posts)} posts`;
+  }
+
+  function renderSide() {
+    const d = state.data;
+    const span = gainSpan();
+    const rising = creators().filter((c) => c.gained > 0).sort((a, b) => b.gained - a.gained).slice(0, 5);
+    $("rising-section").hidden = !rising.length;
+    $("rising").replaceChildren(...rising.map((c) => h("li", {},
+      avatar(c.author, 28),
+      h("span", { class: "who" },
+        h("a", { href: "#" + c.key, title: c.best.oneLiner }, "@" + c.author.handle),
+        h("span", { class: "aud" }, c.best.audience || c.best.oneLiner)),
+      h("span", { class: "gain" }, icon("trend"), "+" + compact(c.gained)))));
+    $("rising-note").textContent = `Views gained ${span.long}.`;
+    $("rising").querySelectorAll("a").forEach((a) => a.addEventListener("click", (e) => {
+      e.preventDefault();
+      history.replaceState(null, "", a.getAttribute("href"));
+      state.targetDone = false;
+      if (state.q) { state.q = ""; $("q").value = ""; }
+      renderBoard();
+      goToTarget();
+    }));
+
+    const fmtDate = (iso) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    $("method").textContent = `Original posts only, no replies or reposts. A post counts when it says “thank me later”, includes a link, is a short one-liner, and has at least ${full(d.minViews)} views. Each person is ranked by their best post; “All posts” adds up everything they posted in the format.`;
+    $("facts").replaceChildren(
+      h("dt", {}, "Posts since"), h("dd", {}, fmtDate(d.trendSince + "T12:00:00Z")),
+      h("dt", {}, "Last update"), h("dd", {}, since(d.updatedAt)),
+      h("dt", {}, "Next update"), h("dd", {}, d.nextUpdateAt ? (minutesUntil(d.nextUpdateAt) ? "in " + minutesUntil(d.nextUpdateAt) + " min" : "any moment") : "—"));
+  }
+
+  function renderStatus() {
+    const el = $("status");
+    const d = state.data;
+    const text = $("status-text");
+    el.classList.toggle("error", state.error);
+    el.classList.toggle("stale", !state.error && (!d || Date.now() - Date.parse(d.updatedAt) > 3 * 3600e3));
+    if (!d) { text.textContent = state.error ? "Offline" : "Loading"; return; }
+    text.replaceChildren(h("span", { class: "long" }, state.error ? "Offline · " : "Updated "), since(d.updatedAt));
+    const fresh = $("fresh");
+    if (fresh) fresh.textContent = (state.error ? "Offline · updated " : "Updated ") + since(d.updatedAt);
+    el.title = d.nextUpdateAt ? `Next update in ${minutesUntil(d.nextUpdateAt)} min` : "";
+  }
+
+  function renderBanner() {
+    const slot = $("banner-slot");
+    if (!state.error) { slot.replaceChildren(); return; }
+    const retry = h("button", { class: "btn", type: "button" }, "Retry");
+    retry.addEventListener("click", load);
+    slot.replaceChildren(h("div", { class: "banner", role: "alert" }, icon("alert"),
+      state.data ? `Can't reach the board right now. Showing the update from ${since(state.data.updatedAt)}.` : "Can't reach the board's data. Check that the server is running.",
+      retry));
+  }
+
+  function goToTarget() {
+    if (state.targetDone || !location.hash.startsWith("#u-")) return;
+    state.targetDone = true;
+    const el = document.getElementById(location.hash.slice(1).toLowerCase());
+    if (!el) return;
+    el.scrollIntoView({ block: "center", behavior: reduceMotion.matches ? "auto" : "smooth" });
+    el.classList.remove("target");
+    void el.offsetWidth;
+    el.classList.add("target");
+  }
+
+  // ---------- data
+  // Data changes once per refresh, so check shortly after the next one is due
+  // (publishing takes a minute or two), then every few minutes until it lands.
+  let pollTimer;
+  function schedule() {
+    clearTimeout(pollTimer);
+    if (state.error) {
+      pollTimer = setTimeout(load, 60_000);
+      return;
+    }
+    const due = state.data && state.data.nextUpdateAt ? Date.parse(state.data.nextUpdateAt) + 2 * 60_000 : 0;
+    pollTimer = setTimeout(load, Math.max(due - Date.now(), 3 * 60_000));
+  }
+
+  async function load() {
+    try {
+      const res = await fetch("data.json", { cache: "no-cache" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const d = await res.json();
+      const wasError = state.error;
+      state.error = false;
+      if (state.data && d.updatedAt === state.data.updatedAt) {
+        renderStatus();
+        if (wasError) renderBanner();
+        return;
+      }
+      let changed = null;
+      const first = !state.data;
+      if (!first) {
+        const before = new Map(state.data.posts.map((p) => [p.id, p.views]));
+        changed = new Set(d.posts.filter((p) => before.has(p.id) && before.get(p.id) !== p.views).map((p) => keyOf(p.author.handle)));
+      }
+      state.data = d;
+      renderCounts();
+      renderStatus();
+      renderBanner();
+      renderSide();
+      renderBoard({ animate: !first, changed });
+      if (first) goToTarget();
+    } catch (e) {
+      state.error = true;
+      renderStatus();
+      renderBanner();
+      if (!state.data) {
+        $("board").setAttribute("aria-busy", "false");
+        $("board").replaceChildren(emptyState("No data yet", "The board will appear here once the server has fetched its first update."));
+      }
+    } finally {
+      schedule();
+    }
+  }
+
+  // ---------- controls
+  $("tabs").addEventListener("click", (e) => {
+    const b = e.target.closest(".tab");
+    if (!b || !state.data) return;
+    state.sort = b.dataset.v;
+    state.shown = PAGE;
+    $("tabs").querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-pressed", String(t === b)));
+    renderBoard();
+  });
+  $("window").addEventListener("change", (e) => {
+    state.window = e.target.value;
+    state.shown = PAGE;
+    if (state.data) { renderBoard(); renderSide(); }
+  });
+  let qTimer;
+  $("q").addEventListener("input", (e) => {
+    clearTimeout(qTimer);
+    qTimer = setTimeout(() => { state.q = e.target.value; state.shown = PAGE; if (state.data) renderBoard(); }, 120);
+  });
+  $("q").addEventListener("keydown", (e) => { if (e.key === "Escape") { e.target.value = ""; state.q = ""; if (state.data) renderBoard(); e.target.blur(); } });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+    const t = e.target;
+    if (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+    e.preventDefault();
+    $("q").focus();
+  });
+  $("more").addEventListener("click", () => { state.shown += PAGE; renderBoard(); });
+
+  // ---------- theme
+  const root = document.documentElement;
+  const isDark = () => (root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+  function syncThemeButton() {
+    const dark = isDark();
+    const btn = $("theme");
+    btn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+    btn.replaceChildren(icon(dark ? "sun" : "moon"));
+  }
+  try { const t = localStorage.getItem("tml-theme"); if (t === "light" || t === "dark") root.dataset.theme = t; } catch {}
+  syncThemeButton();
+  $("theme").addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    try { localStorage.setItem("tml-theme", root.dataset.theme); } catch {}
+    syncThemeButton();
+  });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncThemeButton);
+
+  // ---------- start
+  $("board").replaceChildren(...skeleton(6));
+  load();
+  setInterval(() => { if (state.data) { renderStatus(); renderSide(); } }, 30_000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+  window.addEventListener("hashchange", () => { state.targetDone = false; if (state.data) { renderBoard(); goToTarget(); } });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<!-- Source for public/og-image.png, the 1200x630 share image.
+     To regenerate: copy this file into public/, open http://localhost:4747/og-card.html
+     at a 1200x630 viewport, screenshot it to public/og-image.png, then delete the copy. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body { background: #fff; color: #0f172a; font-family: "Mona Sans", system-ui, sans-serif; padding: 56px 72px; display: flex; flex-direction: column; }
+  .mark { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 650; font-stretch: 108%; letter-spacing: -.01em; }
+  .mark svg { width: 32px; height: 32px; }
+  h1 { margin: 26px 0 0; font-size: 56px; line-height: 1.05; font-weight: 650; font-stretch: 112%; letter-spacing: -.03em; }
+  ol { list-style: none; margin: 30px 0 0; padding: 0; }
+  li { display: grid; grid-template-columns: 34px 56px 1fr auto; gap: 20px; align-items: center; height: 92px; border-top: 1px solid #e6e8ec; }
+  li:first-child { border-top: 0; }
+  .r { font-size: 26px; font-weight: 600; color: #334155; text-align: center; font-variant-numeric: tabular-nums; }
+  li:first-child .r { color: #1d4ed8; }
+  img, .ph { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; background: #eef1f5; }
+  .line { font-size: 28px; line-height: 1.2; color: #334155; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .line b { color: #0f172a; font-weight: 650; }
+  .who { font-size: 18px; color: #64748b; margin-top: 4px; }
+  .v { min-width: 132px; height: 64px; border: 1px solid #e6e8ec; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 28px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  li:first-child .v { border-color: #c7d8fe; color: #1d4ed8; }
+  .v svg { width: 24px; height: 24px; fill: none; stroke: #748196; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  li:first-child .v svg { stroke: #1d4ed8; }
+  .foot { margin-top: auto; font-size: 19px; color: #64748b; display: flex; justify-content: space-between; }
+  .foot b { color: #0f172a; font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="mark"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#0f172a"/><rect x="6" y="13" width="3" height="5" rx=".75" fill="#fff"/><rect x="10.5" y="6" width="3" height="12" rx=".75" fill="#fff"/><rect x="15" y="10" width="3" height="8" rx=".75" fill="#fff"/></svg>Thank Me Later Board</div>
+  <h1>Top “thank&nbsp;me&nbsp;later” posts on&nbsp;X</h1>
+  <ol id="top"></ol>
+  <div class="foot"><span id="totals"></span><span id="asof"></span></div>
+<script>
+(async () => {
+  const d = await (await fetch("data.json", { cache: "no-store" })).json();
+  // Same rounding as the board itself.
+  const compact = (n) => {
+    const f = (v, s) => (v >= 100 ? Math.round(v) : v.toFixed(1).replace(/\.0$/, "")) + s;
+    if (n >= 1e9) return f(n / 1e9, "B");
+    if (n >= 1e6) return f(n / 1e6, "M");
+    if (n >= 1e4) return f(n / 1e3, "K");
+    return n.toLocaleString("en-US");
+  };
+  const best = new Map();
+  for (const p of d.posts) { const k = p.author.handle.toLowerCase(); if (!best.has(k) || best.get(k).views < p.views) best.set(k, p); }
+  const top = [...best.values()].sort((a, b) => b.views - a.views).slice(0, 3);
+  const eye = '<svg viewBox="0 0 16 16"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z"/><circle cx="8" cy="8" r="2"/></svg>';
+  const ol = document.getElementById("top");
+  top.forEach((p, i) => {
+    const li = document.createElement("li");
+    const r = Object.assign(document.createElement("div"), { className: "r", textContent: i + 1 });
+    const img = p.author.avatar ? Object.assign(document.createElement("img"), { src: p.author.avatar.replace("_normal.", "_200x200."), referrerPolicy: "no-referrer" }) : Object.assign(document.createElement("div"), { className: "ph" });
+    const body = document.createElement("div");
+    const line = document.createElement("div"); line.className = "line";
+    const t = p.oneLiner, a = p.audience, at = a ? t.toLowerCase().indexOf(a.toLowerCase()) : -1;
+    if (at >= 0) { line.append(t.slice(0, at)); const b = document.createElement("b"); b.textContent = t.slice(at, at + a.length); line.append(b, t.slice(at + a.length)); } else line.textContent = t;
+    const who = Object.assign(document.createElement("div"), { className: "who", textContent: "@" + p.author.handle });
+    body.append(line, who);
+    const v = document.createElement("div"); v.className = "v"; v.innerHTML = eye; v.append(compact(p.views));
+    li.append(r, img, body, v);
+    ol.append(li);
+  });
+  document.getElementById("totals").innerHTML = `<b>${compact(d.stats.totalViews)}</b> views across <b>${d.stats.posts.toLocaleString("en-US")}</b> posts`;
+  document.getElementById("asof").textContent = "As of " + new Date(d.updatedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  await document.fonts.ready;
+  await Promise.all([...document.images].map((im) => im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; })));
+  document.body.dataset.ready = "1";
+})();
+</script>
+</body>
+</html>

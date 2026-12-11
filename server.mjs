@@ -1,8 +1,8 @@
 // Serves the leaderboard page and keeps its data fresh. After each refresh it
 // publishes the page to GitHub Pages (see publish.mjs).
 //
-//   node server.mjs                       http://localhost:4747, refresh every 30 min
-//   PORT=8080 REFRESH_MINUTES=15 node server.mjs
+//   node server.mjs                       http://localhost:4747, refresh every 3 hours
+//   PORT=8080 REFRESH_MINUTES=60 node server.mjs
 
 import http from "node:http";
 import { readFile, stat } from "node:fs/promises";
@@ -15,7 +15,7 @@ const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(ROOT, "public");
 const PORT = Number(process.env.PORT || 4747);
 const HOST = process.env.HOST || "127.0.0.1";
-const INTERVAL_MIN = Math.max(5, Number(process.env.REFRESH_MINUTES || 30));
+const INTERVAL_MIN = Math.max(5, Number(process.env.REFRESH_MINUTES || 180));
 
 const TYPES = {
   ".html": "text/html; charset=utf-8",

@@ -1,6 +1,6 @@
 // Publishes public/ to the gh-pages branch of this repo's `origin`, which
 // GitHub Pages serves. Each publish replaces the branch with one fresh commit,
-// so the repo does not grow by a data snapshot every 30 minutes.
+// so the repo does not grow by a data snapshot every refresh.
 //
 //   node publish.mjs     publish now
 //

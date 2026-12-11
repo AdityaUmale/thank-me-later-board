@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Thank Me Later Board</title>
-<meta name="description" content="Who's winning X's favorite one-liner. Every “<audience> thank me later” post, ranked by views and updated every 30 minutes.">
+<meta name="description" content="Who's winning X's favorite one-liner. Every “<audience> thank me later” post, ranked by views and updated every 3 hours.">
 <link rel="canonical" href="https://adityaumale.github.io/thank-me-later-board/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://adityaumale.github.io/thank-me-later-board/">
@@ -356,7 +356,7 @@ footer { padding: 28px 0 40px; margin-top: 24px; border-top: 1px solid var(--bor
     <main>
       <div class="title">
         <h1>Top “thank&nbsp;me&nbsp;later” posts on&nbsp;X</h1>
-        <p>An audience, the words “thank me later”, and a link. Every post in the format, ranked by views and updated every 30&nbsp;minutes.</p>
+        <p>An audience, the words “thank me later”, and a link. Every post in the format, ranked by views and updated every 3&nbsp;hours.</p>
         <div class="counts" id="counts" aria-live="polite"></div>
       </div>
 
@@ -712,12 +712,19 @@ footer { padding: 28px 0 40px; margin-top: 24px; border-top: 1px solid var(--bor
       h("dt", {}, "Next update"), h("dd", {}, d.nextUpdateAt ? (minutesUntil(d.nextUpdateAt) ? "in " + minutesUntil(d.nextUpdateAt) + " min" : "any moment") : "—"));
   }
 
+  // Grey once an update is more than 30 minutes late, e.g. while the Mac that
+  // runs the refresh is asleep.
+  function isOverdue(d) {
+    const due = d.nextUpdateAt ? Date.parse(d.nextUpdateAt) : Date.parse(d.updatedAt) + 3 * 3600e3;
+    return Date.now() - due > 30 * 60e3;
+  }
+
   function renderStatus() {
     const el = $("status");
     const d = state.data;
     const text = $("status-text");
     el.classList.toggle("error", state.error);
-    el.classList.toggle("stale", !state.error && (!d || Date.now() - Date.parse(d.updatedAt) > 3 * 3600e3));
+    el.classList.toggle("stale", !state.error && (!d || isOverdue(d)));
     if (!d) { text.textContent = state.error ? "Offline" : "Loading"; return; }
     text.replaceChildren(h("span", { class: "long" }, state.error ? "Offline · " : "Updated "), since(d.updatedAt));
     const fresh = $("fresh");

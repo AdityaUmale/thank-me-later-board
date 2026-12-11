@@ -16,7 +16,7 @@ http://localhost:4747.
 | Piece | What it does |
 | --- | --- |
 | `fetch.mjs` | Searches X for new posts in the format and refreshes view counts of the ones already tracked. Writes `public/data.json`. |
-| `server.mjs` | Serves the page and runs `fetch.mjs` every 30 minutes, then `publish.mjs`. |
+| `server.mjs` | Serves the page and runs `fetch.mjs` every 3 hours, then `publish.mjs`. |
 | `publish.mjs` | Pushes `public/` to the `gh-pages` branch, which GitHub Pages serves. |
 | `public/index.html` | The page. Checks for new data shortly after each refresh is due, so an open tab stays current. |
 | `data/store.json` | Every post found so far, with a history of its view counts. Used for the "Rising 24h" ranking. |
@@ -62,7 +62,7 @@ Logs are in `logs/server.log`.
 To change the port or the refresh interval, set the variables when you turn autostart on:
 
 ```sh
-REFRESH_MINUTES=60 PORT=8080 npm run autostart:on
+REFRESH_MINUTES=360 PORT=8080 npm run autostart:on
 ```
 
 ### Why the folder lives in ~/Developer
@@ -74,9 +74,22 @@ updating while nobody is at the computer.
 
 ## Cost
 
-Each 30-minute update makes about 20 calls and costs about $0.008. A deeper sweep runs once a day
-(about 110 calls, about $0.04) to catch posts the quick updates missed. In total that's about
-**$0.40 a day**. Check your balance with `treg balance`. A 60-minute interval about halves the cost.
+Each update makes about 20 calls and costs about $0.008. A deeper sweep runs once a day (about
+110 calls, about $0.04) to catch posts the quick updates missed. At one update every 3 hours that's
+about **$0.10 a day**, or about $3 a month. Check your balance with `treg balance`.
+
+| Refresh every | Cost per day | Cost per month |
+| --- | --- | --- |
+| 30 minutes | about $0.42 | about $12.50 |
+| 3 hours (current) | about $0.10 | about $3 |
+| 6 hours | about $0.07 | about $2 |
+| 24 hours | about $0.05 | about $1.50 |
+
+The daily deep sweep is a fixed cost, so going below one update every 3 hours saves little.
+
+There's no free source for this data. X's own API has no free reading for new developers, and its
+pay-per-use rate (about $0.005 per post read) would cost far more. GetXAPI is the cheapest X search
+in the treg catalog.
 
 ## Hiding posts
 
@@ -108,10 +121,10 @@ the `gh-pages` branch of [AdityaUmale/thank-me-later-board](https://github.com/A
 - The push uses the GitHub CLI's login (`gh auth login`). If `gh` is logged out, publishing fails
   and `logs/server.log` says so; the local board keeps working.
 - Updates come from this Mac. While it's asleep or off, the live site stays up but the numbers stop
-  changing, and the status turns grey after 3 hours. It catches up at the next refresh after the Mac
-  wakes.
+  changing, and the status turns grey once an update is 30 minutes late. It catches up at the next
+  refresh after the Mac wakes.
 - `main` holds the code only. `public/data.json` isn't committed there because it changes every
-  30 minutes.
+  refresh.
 - Edits to `public/index.html` go live at the next refresh, or right away with `npm run publish`.
 - To stop publishing, turn autostart on with `PUBLISH=0 npm run autostart:on`, or remove the `origin`
   remote.

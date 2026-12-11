@@ -26,7 +26,7 @@ case "$1" in
   <dict>
     <key>PATH</key><string>$TREG_DIR:$(dirname "$NODE"):/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin</string>
     <key>PORT</key><string>${PORT:-4747}</string>
-    <key>REFRESH_MINUTES</key><string>${REFRESH_MINUTES:-30}</string>
+    <key>REFRESH_MINUTES</key><string>${REFRESH_MINUTES:-180}</string>
     <key>PUBLISH</key><string>${PUBLISH:-1}</string>
   </dict>
   <key>RunAtLoad</key><true/>

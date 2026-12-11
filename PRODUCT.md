@@ -12,7 +12,7 @@ The general X crowd: people who saw the "<audience> thank me later <link>" trend
 
 ## Product Purpose
 
-Thank Me Later Board is a live leaderboard of the viral X format "<audience> thank me later" plus a link. It ranks the people behind these posts by impressions (X's view count) and updates itself every 30 minutes. Success means the page itself spreads on X: people screenshot it, share it, and tag each other.
+Thank Me Later Board is a live leaderboard of the viral X format "<audience> thank me later" plus a link. It ranks the people behind these posts by impressions (X's view count) and updates itself every 3 hours. Success means the page itself spreads on X: people screenshot it, share it, and tag each other.
 
 ## Positioning
 
@@ -21,7 +21,7 @@ It's the only scoreboard for this one trend. It's built from real X data, refres
 ## Operating Context
 
 - Visitors land from X, often on mobile, and often send the page on or screenshot it.
-- The data refreshes every 30 minutes through the treg CLI (getxapi search and batch lookup). An open page reloads the data every minute.
+- The data refreshes every 3 hours through the treg CLI (getxapi search and batch lookup), about $0.10 a day. An open page checks for new data shortly after each refresh is due.
 - It currently runs on the owner's Mac at http://localhost:4747. Public hosting hasn't been decided.
 
 ## Capabilities and Constraints

@@ -211,7 +211,8 @@ function upsert(store, tweet, now) {
   if (!history.length || history[history.length - 1][1] !== fresh.views) {
     history.push([now, fresh.views]);
   }
-  // Keep ~3 days of 30-minute points; enough for "views gained in 24h".
+  // Keep the last 150 points (19 days at 3-hour refreshes); "views gained
+  // in 24h" only needs one.
   while (history.length > 150) history.shift();
   store.posts[fresh.id] = { ...fresh, firstSeenAt: prev?.firstSeenAt || now, history };
   return !prev;

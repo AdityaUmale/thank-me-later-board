@@ -38,7 +38,14 @@ case "$1" in
 </plist>
 PLIST
     launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
-    launchctl bootstrap "gui/$(id -u)" "$PLIST"
+    # bootout returns before the old service has fully stopped, and bootstrap
+    # fails (error 5) until it has, so retry for a few seconds.
+    n=0
+    until launchctl bootstrap "gui/$(id -u)" "$PLIST" 2>/dev/null; do
+      n=$((n + 1))
+      [ "$n" -ge 10 ] && { echo "launchctl bootstrap failed"; exit 1; }
+      sleep 1
+    done
     echo "Running: http://localhost:${PORT:-4747}  (logs: $DIR/logs/server.log)"
     ;;
   off)

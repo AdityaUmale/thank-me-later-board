@@ -64,51 +64,6 @@
         ],
         "darkValue": "#24345c"
       },
-      "up": {
-        "role": "secondary",
-        "displayName": "Rising Green",
-        "tonalRamp": [
-          "#052e16",
-          "#14532d",
-          "#166534",
-          "#15803d",
-          "#22c55e",
-          "#4ade80",
-          "#bbf7d0",
-          "#f0fdf4"
-        ],
-        "darkValue": "#4ade80"
-      },
-      "up-soft": {
-        "role": "secondary",
-        "displayName": "Green Wash",
-        "tonalRamp": [
-          "#052e16",
-          "#14532d",
-          "#166534",
-          "#15803d",
-          "#22c55e",
-          "#4ade80",
-          "#bbf7d0",
-          "#f0fdf4"
-        ],
-        "darkValue": "#0f2a1a"
-      },
-      "down": {
-        "role": "secondary",
-        "displayName": "Falling Red",
-        "tonalRamp": [
-          "#450a0a",
-          "#7f1d1d",
-          "#991b1b",
-          "#b91c1c",
-          "#ef4444",
-          "#f87171",
-          "#fecaca",
-          "#fef2f2"
-        ],
-        "darkValue": "#f87171"
-      },
       "bg": {
         "role": "neutral",
         "displayName": "Paper White",
@@ -330,48 +285,6 @@
           "#dbeafe"
         ]
       },
-      "dark-up": {
-        "role": "secondary",
-        "displayName": "Rising Green (dark)",
-        "tonalRamp": [
-          "#052e16",
-          "#14532d",
-          "#166534",
-          "#15803d",
-          "#22c55e",
-          "#4ade80",
-          "#bbf7d0",
-          "#f0fdf4"
-        ]
-      },
-      "dark-up-soft": {
-        "role": "secondary",
-        "displayName": "Green Wash (dark)",
-        "tonalRamp": [
-          "#052e16",
-          "#14532d",
-          "#166534",
-          "#15803d",
-          "#22c55e",
-          "#4ade80",
-          "#bbf7d0",
-          "#f0fdf4"
-        ]
-      },
-      "dark-down": {
-        "role": "secondary",
-        "displayName": "Falling Red (dark)",
-        "tonalRamp": [
-          "#450a0a",
-          "#7f1d1d",
-          "#991b1b",
-          "#b91c1c",
-          "#ef4444",
-          "#f87171",
-          "#fecaca",
-          "#fef2f2"
-        ]
-      },
       "dark-bg": {
         "role": "neutral",
         "displayName": "Paper White (dark)",
@@ -550,11 +463,11 @@
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Buttons, selects, search, byline, counts."
+        "purpose": "Buttons, search, byline, counts."
       },
       "caption": {
         "displayName": "Caption",
-        "purpose": "Row metadata, status, facts, footer."
+        "purpose": "Row metadata, facts, footer."
       },
       "numeral": {
         "displayName": "Numeral",
@@ -600,16 +513,6 @@
         "purpose": "Hover/focus color and border transitions."
       },
       {
-        "name": "rank-flip",
-        "value": "700ms ease-out, translateY FLIP",
-        "purpose": "Signature: rows that change rank on refresh slide to their new places."
-      },
-      {
-        "name": "count-tick",
-        "value": "1.8s ease-out, up-soft fill + up border fading to bg",
-        "purpose": "Once on a refreshed views count."
-      },
-      {
         "name": "target-flash",
         "value": "2.4s ease-out, accent-soft fading to transparent",
         "purpose": "Row reached from a shared #u-handle link."
@@ -624,10 +527,6 @@
       {
         "name": "xs",
         "value": "420px"
-      },
-      {
-        "name": "sm",
-        "value": "520px"
       },
       {
         "name": "md",
@@ -660,7 +559,7 @@
       "kind": "nav",
       "refersTo": "tab",
       "description": "Rank-by tabs on the controls hairline; active tab gets a 2px ink underline.",
-      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab\" aria-pressed=\"true\">Top post</button><button class=\"ds-tab\" aria-pressed=\"false\">All posts</button><button class=\"ds-tab\" aria-pressed=\"false\">Rising</button></div>",
+      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab\" aria-pressed=\"true\">Top post</button><button class=\"ds-tab\" aria-pressed=\"false\">All posts</button></div>",
       "css": ".ds-tabs{display:flex;gap:22px;border-bottom:1px solid var(--border,#e6e8ec)}.ds-tab{appearance:none;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;height:40px;padding:0 0 11px;display:inline-flex;align-items:flex-end;font:500 14px 'Mona Sans',system-ui,sans-serif;color:var(--muted,#64748b);cursor:pointer;transition:color .15s,border-color .15s}.ds-tab:hover{color:var(--ink,#0f172a)}.ds-tab[aria-pressed=\"true\"]{color:var(--ink,#0f172a);border-bottom-color:var(--ink,#0f172a)}.ds-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outline-offset:-2px}"
     },
     {
@@ -675,9 +574,9 @@
       "name": "Views Box",
       "kind": "custom",
       "refersTo": "views-box",
-      "description": "Bordered vote-box count on every row; lead and rising variants.",
-      "html": "<div style=\"display:flex;gap:12px\"><div class=\"ds-views\"><svg class=\"ds-icon\" viewBox=\"0 0 16 16\"><path d=\"M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z\"/><circle cx=\"8\" cy=\"8\" r=\"2\"/></svg><strong>1.2M</strong></div><div class=\"ds-views ds-views-lead\"><svg class=\"ds-icon\" viewBox=\"0 0 16 16\"><path d=\"M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z\"/><circle cx=\"8\" cy=\"8\" r=\"2\"/></svg><strong>4.8M</strong></div><div class=\"ds-views ds-views-rising\"><svg class=\"ds-icon\" viewBox=\"0 0 16 16\"><path d=\"M1.5 11.5 6 7l3 3 5.5-5.5M10.5 4.5h4v4\"/></svg><strong>+86K</strong></div></div>",
-      "css": ".ds-views{width:76px;min-height:58px;padding:8px 6px;border:1px solid var(--border,#e6e8ec);border-radius:10px;background:var(--bg,#fff);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:'Mona Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums;transition:border-color .15s}.ds-views:hover{border-color:var(--border-strong,#d3d8df)}.ds-views .ds-icon{width:15px;height:15px;fill:none;stroke:var(--icon,#748196);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.ds-views strong{font-size:14px;font-weight:600;line-height:1.1;letter-spacing:-.01em;color:var(--ink,#0f172a)}.ds-views-lead{border-color:var(--accent-line,#c7d8fe)}.ds-views-lead strong{color:var(--accent-ink,#1d4ed8)}.ds-views-lead .ds-icon{stroke:var(--accent-ink,#1d4ed8)}.ds-views-rising{border-color:color-mix(in srgb,var(--up,#15803d) 35%,var(--border,#e6e8ec))}.ds-views-rising strong{color:var(--up,#15803d)}.ds-views-rising .ds-icon{stroke:var(--up,#15803d)}"
+      "description": "Bordered vote-box count on every row; a lead variant for #1.",
+      "html": "<div style=\"display:flex;gap:12px\"><div class=\"ds-views\"><svg class=\"ds-icon\" viewBox=\"0 0 16 16\"><path d=\"M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z\"/><circle cx=\"8\" cy=\"8\" r=\"2\"/></svg><strong>1.2M</strong></div><div class=\"ds-views ds-views-lead\"><svg class=\"ds-icon\" viewBox=\"0 0 16 16\"><path d=\"M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z\"/><circle cx=\"8\" cy=\"8\" r=\"2\"/></svg><strong>4.8M</strong></div></div>",
+      "css": ".ds-views{width:76px;min-height:58px;padding:8px 6px;border:1px solid var(--border,#e6e8ec);border-radius:10px;background:var(--bg,#fff);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:'Mona Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums;transition:border-color .15s}.ds-views:hover{border-color:var(--border-strong,#d3d8df)}.ds-views .ds-icon{width:15px;height:15px;fill:none;stroke:var(--icon,#748196);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.ds-views strong{font-size:14px;font-weight:600;line-height:1.1;letter-spacing:-.01em;color:var(--ink,#0f172a)}.ds-views-lead{border-color:var(--accent-line,#c7d8fe)}.ds-views-lead strong{color:var(--accent-ink,#1d4ed8)}.ds-views-lead .ds-icon{stroke:var(--accent-ink,#1d4ed8)}"
     },
     {
       "name": "Leaderboard Row",
@@ -691,9 +590,9 @@
       "name": "Navigation Bar",
       "kind": "nav",
       "refersTo": "",
-      "description": "Sticky 56px translucent bar: wordmark left; live status and theme toggle right.",
-      "html": "<header class=\"ds-nav\"><span class=\"ds-wordmark\"><svg viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"6\" fill=\"#0f172a\"/><rect x=\"6\" y=\"13\" width=\"3\" height=\"5\" rx=\".75\" fill=\"#fff\"/><rect x=\"10.5\" y=\"6\" width=\"3\" height=\"12\" rx=\".75\" fill=\"#fff\"/><rect x=\"15\" y=\"10\" width=\"3\" height=\"8\" rx=\".75\" fill=\"#fff\"/></svg>Thank Me Later Board</span><span class=\"ds-status\"><span class=\"ds-dot\"></span>Updated 12m ago</span></header>",
-      "css": ".ds-nav{height:56px;display:flex;align-items:center;gap:12px;padding:0 24px;background:color-mix(in srgb,var(--bg,#fff) 94%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--border,#e6e8ec);font-family:'Mona Sans',system-ui,sans-serif}.ds-wordmark{display:inline-flex;align-items:center;gap:10px;font-weight:650;font-size:15px;font-stretch:108%;letter-spacing:-.01em;color:var(--ink,#0f172a)}.ds-wordmark svg{width:24px;height:24px}.ds-status{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted,#64748b);font-variant-numeric:tabular-nums}.ds-dot{width:7px;height:7px;border-radius:50%;background:var(--up,#15803d)}"
+      "description": "Sticky 56px translucent bar: wordmark left, theme toggle right.",
+      "html": "<header class=\"ds-nav\"><span class=\"ds-wordmark\"><svg viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"6\" fill=\"#0f172a\"/><rect x=\"6\" y=\"13\" width=\"3\" height=\"5\" rx=\".75\" fill=\"#fff\"/><rect x=\"10.5\" y=\"6\" width=\"3\" height=\"12\" rx=\".75\" fill=\"#fff\"/><rect x=\"15\" y=\"10\" width=\"3\" height=\"8\" rx=\".75\" fill=\"#fff\"/></svg>Thank Me Later Board</span></header>",
+      "css": ".ds-nav{height:56px;display:flex;align-items:center;gap:12px;padding:0 24px;background:color-mix(in srgb,var(--bg,#fff) 94%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--border,#e6e8ec);font-family:'Mona Sans',system-ui,sans-serif}.ds-wordmark{display:inline-flex;align-items:center;gap:10px;font-weight:650;font-size:15px;font-stretch:108%;letter-spacing:-.01em;color:var(--ink,#0f172a)}.ds-wordmark svg{width:24px;height:24px}"
     },
     {
       "name": "Example Card",
@@ -706,10 +605,10 @@
   ],
   "narrative": {
     "northStar": "The Straight Scoreboard",
-    "overview": "A leaderboard built like a well-made product page and played completely straight. The ranked list of real posts is the page; everything else (nav, title, controls, sidebar) is quiet chrome that frames it. The quality bar is Linear/Vercel product UI and Product Hunt's leaderboard: neutral white and slate, one blue accent, hairline borders, tabular numbers, and nothing decorative competing with the one-liners.\n\nDensity is that of a working product list: 15px body, compact 34px controls, rows that separate by hairline and hover tint rather than by cards. Depth comes from tone, never from shadow. The one expressive moment is motion: when the board refreshes, rows that changed rank slide to their new places and their view counts tint green once.\n\nConfirmed rejections from the direction: no gamer podium, no neon glow, no cream editorial look, no novelty themes.",
+    "overview": "A leaderboard built like a well-made product page and played completely straight. The ranked list of real posts is the page; everything else (nav, title, controls, sidebar) is quiet chrome that frames it. The quality bar is Linear/Vercel product UI and Product Hunt's leaderboard: neutral white and slate, one blue accent, hairline borders, tabular numbers, and nothing decorative competing with the one-liners.\n\nDensity is that of a working product list: 15px body, compact 34px controls, rows that separate by hairline and hover tint rather than by cards. Depth comes from tone, never from shadow. The board is a finished snapshot (view counts as of Dec 11, 2026), so nothing on the page moves or updates by itself.\n\nConfirmed rejections from the direction: no gamer podium, no neon glow, no cream editorial look, no novelty themes.",
     "keyCharacteristics": [
       "White and near-black slate, light and dark themes with identical roles.",
-      "One blue accent for links, verification, focus, and the #1 row; green and red only for movement.",
+      "One blue accent for links, verification, focus, and the #1 row; no other hue.",
       "Mona Sans throughout, widened (wdth 112) on the H1 and (wdth 108) on the wordmark; tabular numerals on every number.",
       "1px hairlines, 8/10/12px radii, round avatars, flat surfaces.",
       "A bordered views box on every row, like a vote box.",
@@ -722,18 +621,13 @@
         "section": "colors"
       },
       {
-        "name": "The Movement-Only Rule",
-        "body": "Green and red mean rank or view movement and live/offline status. Never use them for decoration, categories, or emphasis.",
-        "section": "colors"
-      },
-      {
         "name": "The Role-Pair Rule",
         "body": "Every color is a role with a light and a dark value. New surfaces reference the role, never a raw hex, so both themes stay correct.",
         "section": "colors"
       },
       {
         "name": "The Tabular Rule",
-        "body": "Every number (views, ranks, deltas, counts, facts, status times) uses tabular numerals so columns don't jitter on refresh.",
+        "body": "Every number (views, ranks, counts, facts) uses tabular numerals so columns line up.",
         "section": "typography"
       },
       {
@@ -758,7 +652,7 @@
     ],
     "donts": [
       "Don't use blue for anything but links, verification, focus, and the #1 row.",
-      "Don't use green or red except for movement and live/offline status.",
+      "Don't add a second hue; the board has no movement or live state to color.",
       "Don't add box-shadows to surfaces, rows, or buttons.",
       "Don't introduce a filled primary button; actions stay outlined or ghost.",
       "Don't use a gamer podium, neon glow, cream editorial styling, or novelty themes.",

@@ -3,5 +3,4 @@ logs/
 data/
 *.tmp
 .DS_Store
-public/data.json
 .impeccable/questions/

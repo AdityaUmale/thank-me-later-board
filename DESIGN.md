@@ -1,14 +1,11 @@
 ---
 name: Thank Me Later Board
-description: A live leaderboard of X's "<audience> thank me later" posts, ranked by views and built like a well-made product page.
+description: The final leaderboard of X's "<audience> thank me later" posts, ranked by views and built like a well-made product page.
 colors:
   accent: "#2563eb"
   accent-ink: "#1d4ed8"
   accent-soft: "#eef4ff"
   accent-line: "#c7d8fe"
-  up: "#15803d"
-  up-soft: "#dcfce7"
-  down: "#b91c1c"
   bg: "#ffffff"
   bg-sunken: "#f8fafc"
   hover: "#f5f7fa"
@@ -24,9 +21,6 @@ colors:
   dark-accent-ink: "#8fb0ff"
   dark-accent-soft: "#131b2e"
   dark-accent-line: "#24345c"
-  dark-up: "#4ade80"
-  dark-up-soft: "#0f2a1a"
-  dark-down: "#f87171"
   dark-bg: "#0b0d12"
   dark-bg-sunken: "#0f1218"
   dark-hover: "#12161e"
@@ -119,13 +113,6 @@ components:
     height: "40px"
   tab-active:
     textColor: "{colors.ink}"
-  select:
-    backgroundColor: "{colors.bg}"
-    textColor: "{colors.ink}"
-    typography: "{typography.label}"
-    rounded: "{rounded.sm}"
-    padding: "0 30px 0 11px"
-    height: "34px"
   input-search:
     backgroundColor: "{colors.bg}"
     textColor: "{colors.ink}"
@@ -149,8 +136,6 @@ components:
     width: "76px"
   views-box-lead:
     textColor: "{colors.accent-ink}"
-  views-box-rising:
-    textColor: "{colors.up}"
   avatar:
     backgroundColor: "{colors.skeleton}"
     rounded: "{rounded.full}"
@@ -172,13 +157,13 @@ components:
 
 A leaderboard built like a well-made product page and played completely straight. The ranked list of real posts is the page; everything else (nav, title, controls, sidebar) is quiet chrome that frames it. The quality bar is Linear/Vercel product UI and Product Hunt's leaderboard: neutral white and slate, one blue accent, hairline borders, tabular numbers, and nothing decorative competing with the one-liners.
 
-Density is that of a working product list: 15px body, compact 34px controls, rows that separate by hairline and hover tint rather than by cards. Depth comes from tone, never from shadow. The one expressive moment is motion: when the board refreshes, rows that changed rank slide to their new places and their view counts tint green once.
+Density is that of a working product list: 15px body, compact 34px controls, rows that separate by hairline and hover tint rather than by cards. Depth comes from tone, never from shadow. The board is a finished snapshot (view counts as of Dec 11, 2026), so nothing on the page moves or updates by itself.
 
 Confirmed rejections from the direction: no gamer podium, no neon glow, no cream editorial look, no novelty themes.
 
 **Key Characteristics:**
 - White and near-black slate, light and dark themes with identical roles.
-- One blue accent for links, verification, focus, and the #1 row; green and red only for movement.
+- One blue accent for links, verification, focus, and the #1 row; no other hue.
 - Mona Sans throughout, widened (wdth 112) on the H1 and (wdth 108) on the wordmark; tabular numerals on every number.
 - 1px hairlines, 8/10/12px radii, round avatars, flat surfaces.
 - A bordered views box on every row, like a vote box.
@@ -186,22 +171,18 @@ Confirmed rejections from the direction: no gamer podium, no neon glow, no cream
 
 ## Colors
 
-A cool, near-monochrome slate palette with a single blue voice and two movement colors. Every role has a light and a dark value; the dark theme is a role-for-role remap, applied by `prefers-color-scheme` unless the user pins a theme via `data-theme`.
+A cool, near-monochrome slate palette with a single blue voice. Every role has a light and a dark value; the dark theme is a role-for-role remap, applied by `prefers-color-scheme` unless the user pins a theme via `data-theme`.
 
 ### Primary
 - **Product Blue** (accent): focus rings, caret and form accent-color, the verified badge, and the search focus border. Brightens to Signal Periwinkle (dark-accent) in dark mode.
-- **Deep Link Blue** (accent-ink): text-weight blue for link domains, the #1 rank numeral and its views count, the "NEW" delta, and the example caption. Kept darker than the accent so blue text holds contrast.
+- **Deep Link Blue** (accent-ink): text-weight blue for link domains, the #1 rank numeral and its views count, and the example caption. Kept darker than the accent so blue text holds contrast.
 - **Blue Wash** (accent-soft): the 3px search focus halo and the shared-link landing flash.
 - **Blue Hairline** (accent-line): text selection and the #1 row's views-box border.
-
-### Secondary
-- **Rising Green** (up): rank-up deltas, views gained, the live status dot, and the Rising views box. **Green Wash** (up-soft) is the one-time tick tint on a refreshed count.
-- **Falling Red** (down): rank-down deltas, the offline status dot, and (mixed at 30% into the border, 6% into the background) the error banner.
 
 ### Neutral
 - **Paper White** (bg): page, nav (at 94% with blur), controls, and views boxes.
 - **Sunken Slate** (bg-sunken): the example card in the sidebar and the keyboard hint.
-- **Hover Mist** (hover): row, mini-list, and button hover fill.
+- **Hover Mist** (hover): row and button hover fill.
 - **Lead Tint** (lead): the #1 row's resting background; barely blue.
 - **Skeleton Gray** (skeleton): loading bars and avatar placeholders.
 - **Hairline** (border) and **Firm Hairline** (border-strong): all 1px dividers and control borders; the firm value is the hover state.
@@ -209,8 +190,6 @@ A cool, near-monochrome slate palette with a single blue voice and two movement 
 
 ### Named Rules
 **The One Voice Rule.** Blue appears only where it carries meaning: links, verification, focus, and the #1 row. It never fills a button or a surface larger than a hairline or a wash.
-
-**The Movement-Only Rule.** Green and red mean rank or view movement and live/offline status. Never use them for decoration, categories, or emphasis.
 
 **The Role-Pair Rule.** Every color is a role with a light and a dark value. New surfaces reference the role, never a raw hex, so both themes stay correct.
 
@@ -227,12 +206,12 @@ A cool, near-monochrome slate palette with a single blue voice and two movement 
 - **Headline** (400, 19px, 1.35, -0.01em): one-liners in featured rows (ranks 1–3); 17px on mobile.
 - **Title** (400, 16px, 1.4): one-liners in standard rows, ink-2 with the audience phrase in ink at 600; 15.5px on mobile.
 - **Body** (400, 15px, 1.5): base text; the subtitle runs 15.5px in muted at max 62ch.
-- **Label** (500, 13.5px): buttons, selects, search, byline, counts. Tabs run 14px/500.
-- **Caption** (400, 13px, tabular): row metadata, status, facts, footer. Sidebar section headings are 13px/600 in ink, sentence case.
+- **Label** (500, 13.5px): buttons, search, byline, counts. Tabs run 14px/500.
+- **Caption** (400, 13px, tabular): row metadata, facts, footer. Sidebar section headings are 13px/600 in ink, sentence case.
 - **Numeral** (600, 14px, 1.1, -0.01em, tabular): views counts; 16.5px in featured rows. Ranks are 15px/600 (18px featured).
 
 ### Named Rules
-**The Tabular Rule.** Every number (views, ranks, deltas, counts, facts, status times) uses tabular numerals so columns don't jitter on refresh.
+**The Tabular Rule.** Every number (views, ranks, counts, facts) uses tabular numerals so columns line up.
 
 **The Width-Not-Weight Rule.** Display emphasis comes from Mona Sans's width axis and tight tracking, not from heavier weights. Nothing exceeds 650.
 
@@ -240,7 +219,7 @@ A cool, near-monochrome slate palette with a single blue voice and two movement 
 
 A centered shell (max 1120px; 16px side padding, 24px from 720px). Below 980px the page is a single column; from 980px it becomes a main column plus a 280px sidebar with a 56px gap, and the sidebar sticks at 84px from the top. Below 980px the sidebar follows the list, separated by a hairline and 32px.
 
-The nav is sticky at 56px. The page opens with the title block, then a controls row (tabs left, time select and search right) sitting on a single hairline that the active tab's 2px underline overlaps. Under 640px the tabs take a full-width row with their own hairline, filters go full width, and inputs grow to 40px at 16px text (no iOS zoom).
+The nav is sticky at 56px. The page opens with the title block, then a controls row (tabs left, search right) sitting on a single hairline that the active tab's 2px underline overlaps. Under 640px the tabs take a full-width row with their own hairline, search goes full width, and inputs grow to 40px at 16px text (no iOS zoom).
 
 Rows are a four-column grid: rank (30px), avatar (44px; 56px featured), body, and views box, with a 14px gap and 16px × 12px padding, pulled out by a negative 12px margin so the hover fill bleeds past the text edge. On mobile: 22px / 40px (44px featured) columns, 10px gap, 14px × 10px padding; likes, reposts, bookmarks, and post age hide.
 
@@ -255,7 +234,7 @@ Flat. Depth is conveyed by tone (Hover Mist, Lead Tint, Sunken Slate) and 1px ha
 
 ## Shapes
 
-Gently rounded rectangles in three steps: 8px for controls (buttons, select, search, mini-list rows), 10px for contained boxes (views box, example card, error banner), and 12px for full rows and their focus outline. Avatars and the status dot are perfect circles. Small one-offs: 5px on the keyboard hint, 7px on the row share button, 6px on the focus outline. The wordmark is an ink rounded square (6px on 24px) holding three ascending bars.
+Gently rounded rectangles in three steps: 8px for controls (buttons, search), 10px for contained boxes (views box, example card), and 12px for full rows and their focus outline. Avatars are perfect circles. Small one-offs: 5px on the keyboard hint, 6px on the focus outline. The wordmark is an ink rounded square (6px on 24px) holding three ascending bars.
 
 Icons are authored inline SVG on a 16px viewBox, stroke-only, 1.5px stroke, round caps and joins, sized 11–16px.
 
@@ -276,10 +255,9 @@ Quiet, outlined, and neutral; the system has no filled primary button.
 - **Style:** 34px, 8px radius, 1px Hairline, Paper White; search has a leading Icon Slate glyph and a trailing "/" keyboard hint on Sunken Slate.
 - **Hover:** border goes to Firm Hairline.
 - **Focus:** border Product Blue plus a 3px Blue Wash halo; the keyboard hint hides.
-- **Select:** same box with a custom chevron at 14px.
 
 ### Leaderboard Row (signature)
-- **Structure:** rank with delta, round avatar, byline (name, verified badge, handle, age), the one-liner as the row's link (stretched over the whole row), metadata line, views box.
+- **Structure:** rank, round avatar, byline (name, verified badge, handle, age), the one-liner as the row's link (stretched over the whole row), metadata line, views box.
 - **Featured (ranks 1–3, unsearched):** larger avatar, 19px one-liner, larger views box.
 - **Lead (#1):** Lead Tint background, rank and views count in Deep Link Blue, views box on Blue Hairline.
 - **Hover / focus-within:** Hover Mist fill; adjacent hairline dividers fade out so the fill reads as one shape.
@@ -287,18 +265,16 @@ Quiet, outlined, and neutral; the system has no filled primary button.
 
 ### Views Box (signature)
 - **Style:** 76px wide (86px featured, 62px mobile), 10px radius, 1px Hairline, eye icon over the count, like a vote box.
-- **Rising variant:** green-tinted border (up at 35%), count and trend icon in Rising Green, prefixed "+".
-- **Refresh tick:** a changed count flashes Green Wash with a green border, fading over 1.8s.
 
 ### Navigation
-- **Style:** sticky 56px bar, translucent Paper White with backdrop blur and a bottom hairline. Wordmark left; live status (dot plus "Updated 12m ago") and theme toggle right. There are no share buttons; links shared on X show `og-image.png`.
-- **Mobile:** under 520px the status prefix hides; under 420px the status moves into the counts line.
+- **Style:** sticky 56px bar, translucent Paper White with backdrop blur and a bottom hairline. Wordmark left, theme toggle right. There's no live status (the subtitle gives the snapshot date) and no share buttons; links shared on X show `og-image.png`.
+- **Mobile:** under 420px the wordmark drops to 14px at normal width.
 
 ### Sidebar Blocks
-13px/600 sentence-case headings over 14px muted prose; a Sunken Slate example card; a compact "Rising now" list with 28px avatars and green gains; a two-column facts list with right-aligned tabular values.
+13px/600 sentence-case headings over 14px muted prose; a Sunken Slate example card; a two-column facts list (posts from, views counted) with right-aligned tabular values.
 
 ### Motion
-One easing, `cubic-bezier(.16, 1, .3, 1)`. State changes run 150ms. The signature: rows that change rank on refresh FLIP-slide to their new positions over 700ms. All animation collapses under `prefers-reduced-motion`.
+One easing, `cubic-bezier(.16, 1, .3, 1)`. State changes run 150ms, and a shared-link landing flash fades over 2.4s. Nothing else animates. All animation collapses under `prefers-reduced-motion`.
 
 ## Do's and Don'ts
 
@@ -313,7 +289,7 @@ One easing, `cubic-bezier(.16, 1, .3, 1)`. State changes run 150ms. The signatur
 
 ### Don't:
 - **Don't** use blue for anything but links, verification, focus, and the #1 row.
-- **Don't** use green or red except for movement and live/offline status.
+- **Don't** add a second hue; the board has no movement or live state to color.
 - **Don't** add box-shadows to surfaces, rows, or buttons.
 - **Don't** introduce a filled primary button; actions stay outlined or ghost.
 - **Don't** use a gamer podium, neon glow, cream editorial styling, or novelty themes.

@@ -1,11 +1,9 @@
 // Publishes public/ to the gh-pages branch of this repo's `origin`, which
-// GitHub Pages serves. Each publish replaces the branch with one fresh commit,
-// so the repo does not grow by a data snapshot every refresh.
+// GitHub Pages serves. Each publish replaces the branch with one fresh commit.
 //
-//   node publish.mjs     publish now
+//   npm run publish
 //
-// server.mjs calls publish() after every refresh. It does nothing when the
-// project has no `origin` remote, or when PUBLISH=0.
+// It does nothing when the project has no `origin` remote.
 
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
@@ -25,7 +23,6 @@ async function git(args, cwd = ROOT) {
 }
 
 export async function publish() {
-  if (process.env.PUBLISH === "0") return "skipped (PUBLISH=0)";
   const remote = await git(["remote", "get-url", "origin"]).catch(() => "");
   if (!remote) return "skipped (no origin remote)";
   const name = await git(["config", "user.name"]).catch(() => "Thank Me Later Board");
@@ -37,7 +34,7 @@ export async function publish() {
     await writeFile(path.join(dir, ".nojekyll"), "");
     await git(["init", "-q", "-b", BRANCH], dir);
     await git(["add", "-A"], dir);
-    await git(["-c", `user.name=${name}`, "-c", `user.email=${email}`, "commit", "-q", "-m", "Update board data"], dir);
+    await git(["-c", `user.name=${name}`, "-c", `user.email=${email}`, "commit", "-q", "-m", "Publish the board"], dir);
     // Sign in with the GitHub CLI's login for this push only.
     await git(["-c", "credential.helper=", "-c", "credential.helper=!gh auth git-credential", "push", "-q", "--force", remote, `${BRANCH}:${BRANCH}`], dir);
     return "published";
